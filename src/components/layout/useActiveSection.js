@@ -3,7 +3,7 @@ import { SECTIONS } from '../../site/sections'
 
 // A section counts as reached once its top is within a few pixels of where a
 // section link lands it: its scroll margin, which is the top bar height
-// (84 px below the floating top bar).
+// (84 px, or 124 px on phones where the bar wraps to two lines).
 const FALLBACK_MARGIN = 84
 const SLACK = 6
 

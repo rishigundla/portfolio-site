@@ -95,6 +95,14 @@ describe('top bar navigation', () => {
     expect(probe()).toHaveTextContent('/')
     expect(probe()).toHaveAttribute('data-type', 'REPLACE')
   })
+  test('the name link scrolls to the top and replaces the address', async () => {
+    const spy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    renderAt('/skills')
+    await userEvent.click(screen.getByRole('link', { name: 'Rishikesh Gundla' }))
+    expect(spy).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })
+    expect(probe()).toHaveTextContent('/')
+    expect(probe()).toHaveAttribute('data-type', 'REPLACE')
+  })
   test('the Projects link returns to the chosen tab', async () => {
     renderAt('/projects')
     await userEvent.click(screen.getByRole('tab', { name: /^SQL/ }))
