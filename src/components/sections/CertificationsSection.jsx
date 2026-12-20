@@ -1,7 +1,7 @@
 import SectionHeader from '../layout/SectionHeader'
 import { certifications } from '../../data/certifications'
 import { sectionCopy } from '../../data/sectionCopy'
-import { card, cardLift } from '../ui'
+import { card, cardLift, container } from '../ui'
 
 function mark(title) {
   if (title.includes('Data Engineer')) return 'DE'
@@ -35,7 +35,7 @@ export default function CertificationsSection() {
   const copy = sectionCopy.certifications
   return (
     <section id="certifications" className="bg-band py-20 sm:py-24">
-      <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
+      <div className={container}>
         <SectionHeader kicker={copy.kicker} title={copy.title} intro={copy.intro} />
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
           {certifications.map((cert) => (

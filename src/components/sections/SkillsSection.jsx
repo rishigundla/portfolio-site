@@ -1,13 +1,13 @@
 import SectionHeader from '../layout/SectionHeader'
 import { skills } from '../../data/skills'
 import { sectionCopy } from '../../data/sectionCopy'
-import { card, label } from '../ui'
+import { card, container, label } from '../ui'
 
 export default function SkillsSection() {
   const copy = sectionCopy.skills
   return (
     <section id="skills" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
+      <div className={container}>
         <SectionHeader kicker={copy.kicker} title={copy.title} />
         <div role="region" aria-labelledby="core-stack" className="mb-10">
           <p id="core-stack" className={`${label} mb-3 uppercase tracking-[0.07em]`}>Core stack</p>

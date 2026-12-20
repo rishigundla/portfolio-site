@@ -9,7 +9,7 @@ export default function Footer() {
   ]
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1140px] flex-wrap items-center justify-between gap-4 px-5 py-7 text-sm sm:px-8">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-5 py-7 text-sm sm:px-8">
         <p className="text-muted">
           {profile.name}, {profile.role}
         </p>

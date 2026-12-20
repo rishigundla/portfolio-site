@@ -2,9 +2,19 @@ import { Link, useNavigate } from 'react-router'
 import { profile } from '../../data/profile'
 import { scrollToSection } from '../../site/scroll'
 import { tabPath, useProjectTab } from '../../site/projectTabState'
-import { buttonPrimary, buttonSecondary, card } from '../ui'
+import { DownloadIcon, FolderIcon } from '../icons'
+import { card, container, iconLink, pillPrimary, pillSoft } from '../ui'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
+
+// Photo badge spots from 640 px up: top left, right upper, right lower, bottom left.
+// Below 640 px the badges sit in a 2 by 2 grid under the photo.
+const BADGE_SPOT = [
+  'sm:-left-7 sm:top-5',
+  'sm:-right-5 sm:top-[22%]',
+  'sm:-right-5 sm:top-[58%]',
+  'sm:-left-7 sm:bottom-7',
+]
 
 export default function Hero() {
   const navigate = useNavigate()
@@ -19,21 +29,42 @@ export default function Hero() {
 
   return (
     <div className="bg-gradient-to-b from-tint to-white pb-20 pt-14 sm:pt-[72px]">
-      <div className="mx-auto grid max-w-[1140px] items-center gap-12 px-5 sm:px-8 md:grid-cols-[1.25fr_1fr] md:gap-16">
+      <div className={`${container} grid items-center gap-12 md:grid-cols-[1.25fr_1fr] md:gap-16`}>
         <div data-reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[13.5px] font-semibold text-body">
             <i className="inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
             {profile.role} at {profile.company}
           </span>
-          <h1 className="mb-5 mt-5 text-[42px] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[56px] lg:text-[64px]">
-            I build the pipeline, the data model, <span className="text-accent">and the dashboard.</span>
+          <h1 className="mb-5 mt-5 text-[38px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[48px] lg:text-[54px]">
+            {profile.headline.lead}
+            <span className="text-accent">{profile.headline.accent}</span>
           </h1>
           <p className="mb-8 max-w-[580px] text-[18.5px] leading-relaxed text-body">{profile.heroLead}</p>
-          <div className="flex flex-wrap gap-2.5">
-            <Link to={tabPath(tab)} onClick={viewProjects} className={buttonPrimary}>View projects →</Link>
-            <a href={profile.resume} className={buttonPrimary} {...external}>Download resume</a>
-            <a href={`mailto:${profile.email}`} className={buttonSecondary}>Email me</a>
-            <a href={profile.linkedin} className={buttonSecondary} {...external}>LinkedIn</a>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link to={tabPath(tab)} onClick={viewProjects} className={pillPrimary}>
+              <FolderIcon />
+              View projects
+            </Link>
+            <a href={profile.resume} className={pillSoft} {...external}>
+              <DownloadIcon />
+              Download resume
+            </a>
+            <span className="mx-1.5 hidden h-8 w-px bg-line sm:block" aria-hidden="true" />
+            <ul className="flex basis-full gap-2.5 sm:basis-auto" aria-label="Profiles">
+              {profile.socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    aria-label={s.label}
+                    title={s.label}
+                    className={iconLink}
+                    {...(s.href.startsWith('mailto:') ? {} : external)}
+                  >
+                    <img src={s.logo} alt="" width="20" height="20" className="h-5 w-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -45,25 +76,31 @@ export default function Hero() {
             height="546"
             className="aspect-[1/1.05] w-full rounded-[32px] object-cover shadow-photo"
           />
-          {profile.badges.map((b, i) => (
-            <div
-              key={b.title}
-              className={`mt-3 rounded-2xl bg-white px-[18px] py-3.5 text-sm text-body shadow-float sm:absolute sm:mt-0 ${
-                i === 0 ? 'sm:-left-7 sm:bottom-[34px]' : 'sm:-right-5 sm:top-[30px]'
-              }`}
-            >
-              <b className="block text-base text-ink">{b.title}</b>
-              {b.sub}
-            </div>
-          ))}
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-0 sm:block">
+            {profile.badges.map((b, i) => (
+              <div
+                key={b.title}
+                data-badge
+                className={`flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-3 text-[13px] leading-snug text-body shadow-float sm:absolute sm:whitespace-nowrap ${BADGE_SPOT[i]}`}
+              >
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-band">
+                  <img src={b.logo} alt="" width="18" height="18" className="h-[18px] w-[18px]" />
+                </span>
+                <span>
+                  <b className="block text-[14.5px] text-ink">{b.title}</b>
+                  {b.sub}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      <ul className="mx-auto mt-14 grid max-w-[1140px] grid-cols-2 gap-4 px-5 sm:px-8 md:grid-cols-4" data-reveal>
-        {profile.facts.map((f) => (
-          <li key={f.label} className={`${card} px-5 py-[18px]`}>
+      <ul className={`${container} mt-14 grid grid-cols-2 gap-4 lg:grid-cols-[1fr_1fr_1.45fr_1.1fr]`} data-reveal>
+        {profile.facts.map((f, i) => (
+          <li key={f.label} className={`${card} px-5 py-[18px] ${i >= 2 ? 'max-sm:col-span-2' : ''}`}>
             <small className="block text-[13px] font-semibold text-muted">{f.label}</small>
-            <b className="mt-0.5 block text-lg text-ink">{f.value}</b>
+            <b className="mt-0.5 block whitespace-nowrap text-[17px] text-ink">{f.value}</b>
           </li>
         ))}
       </ul>

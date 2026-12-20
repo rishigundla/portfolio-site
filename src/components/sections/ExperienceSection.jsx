@@ -3,7 +3,7 @@ import SectionHeader from '../layout/SectionHeader'
 import { experience } from '../../data/experience'
 import { sectionCopy } from '../../data/sectionCopy'
 import { slugify } from '../../site/slug'
-import { chip } from '../ui'
+import { chip, container } from '../ui'
 
 function Role({ role }) {
   const limit = role.visible === 'all' ? role.bullets.length : role.visible
@@ -38,7 +38,7 @@ export default function ExperienceSection() {
   const copy = sectionCopy.experience
   return (
     <section id="experience" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
+      <div className={container}>
         <SectionHeader kicker={copy.kicker} title={copy.title} intro={copy.intro} />
         <ol className="relative pl-9 before:absolute before:bottom-2 before:left-[9px] before:top-2 before:w-0.5 before:bg-line">
           {experience.map((job) => {

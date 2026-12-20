@@ -10,3 +10,9 @@ export const buttonPrimary =
   'inline-flex items-center gap-2 rounded-btn bg-accent px-5 py-3 text-sm font-bold text-white shadow-btn hover:bg-accentDark motion-safe:transition motion-safe:hover:-translate-y-0.5'
 export const buttonSecondary =
   'inline-flex items-center gap-2 rounded-btn border border-line bg-white px-5 py-3 text-sm font-bold text-ink hover:border-accent hover:text-accent'
+export const pillPrimary =
+  'inline-flex items-center gap-2 rounded-full bg-accent px-[18px] py-3 text-sm font-bold text-white shadow-btn hover:bg-accentDark motion-safe:transition motion-safe:hover:-translate-y-0.5'
+export const pillSoft =
+  'inline-flex items-center gap-2 rounded-full border border-[#c7ebe4] bg-tint px-[18px] py-3 text-sm font-bold text-accentDark hover:border-accent motion-safe:transition motion-safe:hover:-translate-y-0.5'
+export const iconLink =
+  'grid h-10 w-10 place-items-center rounded-[10px] border border-line bg-white hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent'

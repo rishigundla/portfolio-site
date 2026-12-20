@@ -28,7 +28,7 @@ export default function TopBar({ active = null }) {
 
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-[1140px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 sm:px-8">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 sm:px-8">
         <Link to="/" onClick={home} className="mr-auto font-extrabold tracking-tight text-ink">
           {profile.name}
         </Link>
