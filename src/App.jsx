@@ -1,37 +1,36 @@
-import { ThemeProvider } from './hooks/useTheme'
-import GlobalBackground from './components/GlobalBackground'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Experience from './components/Experience'
-import Skills from './components/Skills'
-import Projects from './components/Projects'
-import Certifications from './components/Certifications'
-import Education from './components/Education'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import { useLocation } from 'react-router'
+import { getRoute } from './site/routes'
+import { usePageMeta } from './site/usePageMeta'
+import Layout from './components/layout/Layout'
+import ScrollManager from './components/layout/ScrollManager'
+import HomePage from './components/pages/HomePage'
+import ExperiencePage from './components/pages/ExperiencePage'
+import ProjectsPage from './components/pages/ProjectsPage'
+import SkillsPage from './components/pages/SkillsPage'
+import CertificationsPage from './components/pages/CertificationsPage'
+import ContactPage from './components/pages/ContactPage'
+import NotFoundPage from './components/pages/NotFoundPage'
 
+const PAGES = {
+  home: HomePage,
+  experience: ExperiencePage,
+  projects: ProjectsPage,
+  project: ProjectsPage,
+  skills: SkillsPage,
+  certifications: CertificationsPage,
+  contact: ContactPage,
+}
+
+// Every address resolves through getRoute, the single address table.
 export default function App() {
+  const { pathname } = useLocation()
+  const route = getRoute(pathname)
+  usePageMeta(route)
+  const Page = route ? PAGES[route.kind] : NotFoundPage
   return (
-    <ThemeProvider>
-      <div className="min-h-screen font-body transition-colors duration-300"
-           style={{ backgroundColor: 'var(--color-base-900)', color: 'var(--color-text-primary)' }}>
-        <GlobalBackground />
-        <div className="relative" style={{ zIndex: 1 }}>
-          <Navbar />
-          <main>
-            <Hero />
-            <About />
-            <Experience />
-            <Skills />
-            <Projects />
-            <Certifications />
-            <Education />
-            <Contact />
-          </main>
-          <Footer />
-        </div>
-      </div>
-    </ThemeProvider>
+    <Layout>
+      <ScrollManager />
+      <Page route={route} />
+    </Layout>
   )
 }
