@@ -1,17 +1,20 @@
 import { afterEach, describe, expect, test } from 'vitest'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import SkillsPage from './SkillsPage'
-import { getRoute } from '../../site/routes'
+import SkillsSection from './SkillsSection'
 import { skills } from '../../data/skills'
 
 afterEach(cleanup)
 
 function renderPage() {
-  render(<MemoryRouter><SkillsPage route={getRoute('/skills')} /></MemoryRouter>)
+  render(<MemoryRouter><SkillsSection /></MemoryRouter>)
 }
 
-describe('SkillsPage', () => {
+describe('SkillsSection', () => {
+  test('shows the section heading', () => {
+    renderPage()
+    expect(screen.getByRole('heading', { level: 2, name: 'From the pipeline to the dashboard' })).toBeInTheDocument()
+  })
   test('shows the core stack tiles in order with years and use line', () => {
     renderPage()
     const core = screen.getByRole('region', { name: 'Core stack' })

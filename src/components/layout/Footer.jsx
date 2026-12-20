@@ -8,8 +8,8 @@ export default function Footer() {
     { href: profile.tableauPublic, label: 'Tableau Public' },
   ]
   return (
-    <footer className="border-t border-line bg-panel">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4 text-sm">
+    <footer className="border-t border-line">
+      <div className="mx-auto flex max-w-[1140px] flex-wrap items-center justify-between gap-4 px-5 py-7 text-sm sm:px-8">
         <p className="text-muted">
           {profile.name}, {profile.role}
         </p>
