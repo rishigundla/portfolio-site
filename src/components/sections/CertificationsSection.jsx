@@ -45,7 +45,7 @@ function CertCard({ cert, featured }) {
       <span className="relative min-w-0">
         <span className="block text-[11px] font-bold uppercase tracking-[0.06em] text-muted">{cert.issuerLabel}</span>
         <span
-          className={`mt-1 line-clamp-2 block font-bold leading-snug text-ink ${featured ? 'text-[17px]' : 'text-[15px]'}`}
+          className={`mt-1 line-clamp-2 font-bold leading-snug text-ink ${featured ? 'text-[17px]' : 'text-[15px]'}`}
         >
           {cert.shortName}
         </span>
@@ -70,7 +70,7 @@ export default function CertificationsSection() {
             <CertCard key={cert.title} cert={cert} featured />
           ))}
         </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((cert) => (
             <CertCard key={cert.title} cert={cert} />
           ))}

@@ -47,4 +47,15 @@ describe('CertificationsSection', () => {
     }
     expect(screen.queryAllByTestId('cert-mark')).toEqual([])
   })
+  test('short names clamp to two lines and the small cards get room before three columns', () => {
+    renderPage()
+    for (const c of certifications) {
+      const name = within(cardFor(c)).getByText(c.shortName)
+      expect(name).toHaveClass('line-clamp-2')
+      expect(name).not.toHaveClass('block')
+    }
+    const smallRow = cardFor(certifications.find((c) => !c.featured)).parentElement
+    expect(smallRow).toHaveClass('sm:grid-cols-2', 'lg:grid-cols-3')
+    expect(smallRow).not.toHaveClass('md:grid-cols-3')
+  })
 })

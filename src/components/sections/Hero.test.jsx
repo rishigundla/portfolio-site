@@ -52,10 +52,13 @@ describe('Hero', () => {
       expect(screen.getAllByText(b.sub).length).toBeGreaterThan(0)
     }
     expect(document.querySelectorAll('[data-badge] img[alt=""]')).toHaveLength(4)
-    for (const f of profile.facts) {
-      expect(screen.getByText(f.label)).toBeInTheDocument()
-      expect(screen.getByText(f.value)).toHaveClass('whitespace-nowrap')
-    }
+    for (const f of profile.facts) expect(screen.getByText(f.label)).toBeInTheDocument()
+    // The two stacks never wrap. The short facts may wrap, so a 375 px phone
+    // never pushes "Senior BI Engineer" past its half width card.
+    expect(screen.getByText('Databricks & SQL & PySpark')).toHaveClass('whitespace-nowrap')
+    expect(screen.getByText('Power BI & Tableau')).toHaveClass('whitespace-nowrap')
+    expect(screen.getByText('Senior BI Engineer')).not.toHaveClass('whitespace-nowrap')
+    expect(screen.getByText('6+ years')).not.toHaveClass('whitespace-nowrap')
   })
   test('no component uses the old container width', () => {
     const files = fs.readdirSync('src/components', { recursive: true }).filter((f) => f.endsWith('.jsx') && !f.includes('test'))

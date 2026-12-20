@@ -104,7 +104,7 @@ export default function Hero() {
         {profile.facts.map((f, i) => (
           <li key={f.label} className={`${card} px-5 py-[18px] ${i >= 2 ? 'max-sm:col-span-2' : ''}`}>
             <small className="block text-[13px] font-semibold text-muted">{f.label}</small>
-            <b className="mt-0.5 block whitespace-nowrap text-[17px] text-ink">{f.value}</b>
+            <b className={`mt-0.5 block text-[17px] text-ink ${i >= 2 ? 'whitespace-nowrap' : ''}`}>{f.value}</b>
           </li>
         ))}
       </ul>
