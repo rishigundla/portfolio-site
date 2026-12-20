@@ -1,0 +1,501 @@
+<h2>Your 21 changes: the ideas to pick from</h2>
+<p class="subtitle">Only the items where you asked for ideas have options. Each option has a letter. Reply in the terminal with your picks, for example "1C, 2B, 3A, 4A, 5B, 6A, 7C, 8A". You can also mix, such as "4A tags with 4C button".</p>
+
+<style>
+  .wrap { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0e1726; }
+  .blk { margin: 34px 0 10px; }
+  .blk > h3 { font: 800 20px system-ui; margin: 0 0 4px; }
+  .blk > p.why { font: 14px/1.5 system-ui; opacity: .8; margin: 0 0 14px; }
+  .opt { margin: 16px 0 22px; }
+  .lbl { font: 700 12.5px system-ui; letter-spacing: .05em; text-transform: uppercase; color: #0f766e; margin: 0 0 8px 2px; }
+  .lbl em { font-style: normal; color: #7c879c; font-weight: 600; text-transform: none; letter-spacing: 0; margin-left: 6px; }
+  .site { background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 26px 28px; }
+  .band { background: #f6f8fb; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .muted { color: #7c879c; }
+  .teal { color: #0f766e; }
+  .ic { width: 18px; height: 18px; flex: none; }
+
+  /* 1 headlines */
+  .hl { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 16px 20px; font: 800 26px/1.15 system-ui; letter-spacing: -.02em; }
+  .hl small { display: block; font: 600 12.5px system-ui; letter-spacing: 0; color: #7c879c; margin-top: 6px; }
+
+  /* hero */
+  .hero { background: linear-gradient(#f1f7f6, #fff); border: 1px solid #e3e8ef; border-radius: 14px; padding: 28px 30px 24px; }
+  .hgrid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; border: 1px solid #e3e8ef; background: #fff; border-radius: 99px; padding: 5px 12px; font: 600 12.5px system-ui; color: #43506a; }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: #0f766e; }
+  .hero h1 { font: 800 36px/1.07 system-ui; letter-spacing: -.03em; margin: 14px 0 12px; }
+  .lead { font: 15px/1.6 system-ui; color: #43506a; margin: 0 0 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; border-radius: 10px; padding: 10px 15px; font: 700 13.5px system-ui; text-decoration: none; border: 1px solid transparent; }
+  .bp { background: #0f766e; color: #fff; box-shadow: 0 4px 12px rgba(15,118,110,.25); }
+  .bs { background: #fff; color: #0e1726; border-color: #e3e8ef; }
+  .soc { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #fff; border: 1px solid #e3e8ef; color: #0e1726; }
+  .soc img, .soc svg { width: 18px; height: 18px; }
+  .soc:hover { border-color: #0f766e; color: #0f766e; }
+  .photo { position: relative; }
+  .photo img.p { width: 100%; aspect-ratio: 1/1.05; object-fit: cover; border-radius: 26px; box-shadow: 0 20px 50px rgba(14,23,38,.14); display: block; }
+  .bdg { position: absolute; background: #fff; border-radius: 14px; padding: 9px 12px; box-shadow: 0 10px 30px rgba(14,23,38,.14); display: flex; gap: 9px; align-items: center; font: 12px/1.3 system-ui; color: #43506a; white-space: nowrap; }
+  .bdg b { display: block; font-size: 13px; color: #0e1726; }
+  .bdg .lg { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: #f6f8fb; flex: none; }
+  .bdg .lg img, .bdg .lg svg { width: 17px; height: 17px; }
+  .facts { display: grid; grid-template-columns: repeat(4, auto); gap: 12px; margin-top: 26px; }
+  .fact { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 12px 16px; box-shadow: 0 1px 2px rgba(14,23,38,.04); }
+  .fact small { display: block; font: 600 12px system-ui; color: #7c879c; }
+  .fact b { font: 700 15.5px system-ui; white-space: nowrap; }
+  .ctabox { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 18px 20px; }
+  .vr { width: 1px; align-self: stretch; background: #e3e8ef; margin: 0 4px; }
+  .findme { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed #e3e8ef; font: 600 12.5px system-ui; color: #7c879c; }
+
+  /* tabs */
+  .seg { display: inline-flex; background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 4px; gap: 2px; }
+  .seg a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 9px; font: 600 13.5px system-ui; color: #43506a; text-decoration: none; }
+  .seg a.on { background: #0e1726; color: #fff; }
+  .cnt { font: 700 11px system-ui; background: #f1f4f8; color: #43506a; border-radius: 99px; padding: 1px 7px; }
+  .on .cnt { background: rgba(255,255,255,.18); color: #fff; }
+  .tl { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 13px 14px; display: flex; gap: 10px; align-items: center; }
+  .tl b { display: block; font: 700 14px system-ui; }
+  .tl span { font: 12px system-ui; color: #7c879c; }
+  .tl.on { border: 2px solid #0f766e; background: #f1f7f6; padding: 12px 13px; }
+  .tl .lg { width: 34px; height: 34px; border-radius: 9px; background: #f6f8fb; display: grid; place-items: center; flex: none; }
+  .tl .lg img, .tl .lg svg { width: 20px; height: 20px; }
+  .under { display: flex; gap: 26px; border-bottom: 1px solid #e3e8ef; }
+  .under a { display: inline-flex; align-items: center; gap: 7px; padding: 0 2px 11px; font: 600 14px system-ui; color: #43506a; text-decoration: none; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+  .under a.on { color: #0e1726; border-color: #0f766e; }
+  .under .on .cnt { background: #f1f7f6; color: #0f766e; }
+
+  /* project cards */
+  .pc { background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(14,23,38,.05), 0 8px 24px rgba(14,23,38,.06); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; cursor: pointer; }
+  .pc:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(14,23,38,.12); }
+  .th { position: relative; aspect-ratio: 16/9; background: #f6f8fb; overflow: hidden; }
+  .th img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .35s; }
+  .ov { position: absolute; inset: 0; background: rgba(14,23,38,.55); display: grid; place-items: center; opacity: 0; transition: opacity .2s; }
+  .ov span { display: inline-flex; gap: 7px; align-items: center; background: #fff; color: #0e1726; font: 700 13px system-ui; padding: 8px 14px; border-radius: 99px; }
+  .pc:hover .ov, .pc.hov .ov { opacity: 1; }
+  .pc:hover .th img, .pc.hov .th img { transform: scale(1.03); }
+  .pb { padding: 15px 18px 0; }
+  .pb h4 { margin: 0 0 6px; font: 700 16px system-ui; }
+  .pb p { margin: 0; font: 13.5px/1.5 system-ui; color: #43506a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pf { margin-top: auto; padding: 14px 18px 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tgA { display: inline-flex; align-items: center; gap: 5px; font: 600 12px system-ui; color: #0e1726; background: #f6f8fb; border: 1px solid #e3e8ef; border-radius: 99px; padding: 3px 9px 3px 6px; }
+  .tgA img, .tgA svg { width: 13px; height: 13px; }
+  .corner { position: absolute; left: 10px; top: 10px; display: inline-flex; gap: 6px; align-items: center; background: rgba(255,255,255,.95); border-radius: 99px; padding: 4px 10px 4px 6px; font: 700 11.5px system-ui; box-shadow: 0 2px 8px rgba(14,23,38,.12); }
+  .corner img, .corner svg { width: 14px; height: 14px; }
+  .tgB { font: 600 11.5px ui-monospace, Consolas, monospace; color: #43506a; }
+  .tgB + .tgB::before { content: '/'; margin-right: 6px; color: #c3cad6; }
+  .tgC { font: 600 11.5px ui-monospace, Consolas, monospace; color: #0e5a54; background: #f1f7f6; border-radius: 6px; padding: 3px 8px; }
+  .vA { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #0e1726; color: #0e1726; border-radius: 9px; padding: 6px 11px; font: 700 12.5px system-ui; text-decoration: none; }
+  .vA:hover { background: #0e1726; color: #fff; }
+  .vA svg, .vA img { width: 14px; height: 14px; }
+  .vB { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; background: #0e1726; color: #fff; border-radius: 9px; padding: 7px 12px; font: 700 12.5px system-ui; text-decoration: none; }
+  .vC { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; color: #0f766e; font: 700 13px system-ui; text-decoration: none; }
+  .vC .ar { transition: transform .2s; }
+  .pc:hover .vC .ar { transform: translateX(3px); }
+
+  /* skills */
+  .core { background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 16px; }
+  .core .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .core .nm { font: 700 15.5px system-ui; }
+  .yr { text-align: right; line-height: 1; }
+  .yr b { font: 800 30px system-ui; color: #0f766e; letter-spacing: -.02em; }
+  .yr small { display: block; font: 600 11.5px system-ui; color: #7c879c; margin-top: 3px; }
+  .core p { margin: 10px 0 0; font: 13px/1.5 system-ui; color: #43506a; }
+  .meter { height: 5px; border-radius: 9px; background: #eef2f6; margin-top: 12px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: #0f766e; border-radius: 9px; }
+  .area { background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 16px; }
+  .ahd { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .ahd .ai { width: 34px; height: 34px; border-radius: 10px; background: #f1f7f6; color: #0f766e; display: grid; place-items: center; flex: none; }
+  .ahd b { font: 700 14.5px system-ui; display: block; }
+  .ahd span { font: 12px system-ui; color: #7c879c; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ch { font: 600 12.5px system-ui; color: #43506a; background: #f6f8fb; border: 1px solid #e3e8ef; border-radius: 8px; padding: 4px 9px; }
+  .ch.k { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .rows .r { display: grid; grid-template-columns: 230px 1fr; gap: 18px; padding: 16px 4px; border-top: 1px solid #e3e8ef; align-items: start; }
+  .rows .r:first-child { border-top: 0; }
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .bento .wide { grid-column: span 2; }
+
+  /* certs */
+  .cA { background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(14,23,38,.05), 0 8px 24px rgba(14,23,38,.06); overflow: hidden; text-align: center; display: flex; flex-direction: column; }
+  .cA .top { height: 6px; }
+  .cA .bimg { width: 76px; height: 76px; margin: 20px auto 12px; border-radius: 18px; display: grid; place-items: center; }
+  .cA .bimg img { width: 58px; height: 58px; object-fit: contain; }
+  .eyb { font: 700 11px system-ui; letter-spacing: .06em; text-transform: uppercase; color: #7c879c; }
+  .cn { font: 700 14.5px/1.3 system-ui; color: #0e1726; margin: 4px 12px 0; min-height: 2.6em; }
+  .ver { margin-top: auto; border-top: 1px solid #eef1f4; padding: 10px; font: 700 12.5px system-ui; color: #0f766e; display: flex; gap: 6px; justify-content: center; align-items: center; }
+  .cB { background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; }
+  .cB .bimg { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+  .cB .bimg img { width: 44px; height: 44px; object-fit: contain; }
+  .cB .vb { margin-left: auto; flex: none; font: 700 12.5px system-ui; color: #0f766e; border: 1px solid #c7ebe4; background: #f1f7f6; border-radius: 9px; padding: 7px 11px; display: inline-flex; gap: 5px; align-items: center; }
+  .big { background: #fff; border-radius: 18px; box-shadow: 0 1px 2px rgba(14,23,38,.05), 0 10px 30px rgba(14,23,38,.08); padding: 20px 22px; display: flex; gap: 18px; align-items: center; position: relative; overflow: hidden; }
+  .big::after { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,54,33,.06); }
+  .big .bimg { width: 80px; height: 80px; border-radius: 20px; background: #fff3f1; display: grid; place-items: center; flex: none; }
+  .big .bimg img { width: 54px; }
+  .big .cn { margin: 4px 0 6px; font-size: 17px; min-height: 0; }
+  .edu { background: #fff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 20px 22px; display: flex; gap: 16px; }
+  .edu .ai { width: 46px; height: 46px; border-radius: 12px; background: #f1f7f6; color: #0f766e; display: grid; place-items: center; flex: none; }
+  .edu h5 { margin: 0; font: 700 16px system-ui; }
+  .edu .dg { font: 700 13.5px system-ui; color: #0f766e; margin: 3px 0 1px; }
+  .edu p { margin: 0; font: 13.5px system-ui; color: #43506a; }
+  .edu .per { display: inline-block; margin-top: 10px; font: 600 12px system-ui; color: #43506a; background: #f6f8fb; border: 1px solid #e3e8ef; border-radius: 99px; padding: 3px 10px; }
+  .direct { background: #f1f7f6; border: 1px solid #c7ebe4; border-radius: 12px; padding: 14px 18px; font: 14px/1.6 system-ui; }
+  .direct ol { margin: 6px 0 0; padding-left: 20px; }
+</style>
+
+<div class="wrap">
+
+<!-- ===================== DIRECT ===================== -->
+<div class="blk">
+  <h3>Changes I will make as you asked (no choice needed)</h3>
+  <div class="direct">
+    <ol>
+      <li>Remove the Resume button from the top bar.</li>
+      <li>Photo badge reads "2x Databricks Certified" with "Data Engineer &amp; Data Analyst".</li>
+      <li>Add two photo badges: Tableau Certified and Power BI Certified.</li>
+      <li>Fact cards read "Databricks &amp; SQL &amp; PySpark" on one line and "Power BI &amp; Tableau".</li>
+      <li>Remove the Contact section and its top bar link. The /contact address will open the top of the page.</li>
+      <li>Remove every Copy link button.</li>
+      <li>Add a skills row under every job, not only Nutanix (the proposed lists are at the bottom of this page).</li>
+      <li>Sharper thumbnails: wider cards, the 16:9 shape of your screenshots, and pre sized copies of each image so the browser does not shrink a 1700 pixel image into 340 pixels (that shrink is what made them look blurry).</li>
+      <li>Project hover: grey tint over the thumbnail with "View details", as on the original site (shown live on the cards below, hover them).</li>
+      <li>Certifications use the badge images from the original site, and every name fits in 2 lines.</li>
+      <li>Education becomes its own section with its own top bar link.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===================== 1 HEADLINE ===================== -->
+<div class="blk">
+  <h3>1. Headline</h3>
+  <p class="why">The teal part is the accent. I recommend C because it keeps your strongest message (end to end ownership) and reads in one breath.</p>
+  <div class="g2">
+    <div class="hl"><span class="lbl">A</span><br>I turn raw data into <span class="teal">dashboards leaders trust.</span><small>Outcome first. Speaks to BI and Data Analyst roles.</small></div>
+    <div class="hl"><span class="lbl">B</span><br>From raw data <span class="teal">to trusted decisions.</span><small>Shortest. Calm and confident.</small></div>
+    <div class="hl"><span class="lbl">C (recommended)</span><br>Pipelines, models, and dashboards, <span class="teal">built end to end.</span><small>Same idea as today, tighter. Covers Data Engineer and BI roles.</small></div>
+    <div class="hl"><span class="lbl">D</span><br>Data engineering and BI, <span class="teal">from source to insight.</span><small>Names both halves of your work plainly.</small></div>
+    <div class="hl"><span class="lbl">E</span><br>I build the data behind <span class="teal">every decision.</span><small>Boldest. Least specific.</small></div>
+    <div class="hl"><span class="lbl">F</span><br>Clean pipelines. <span class="teal">Clear dashboards.</span><small>Two beats, easy to remember.</small></div>
+  </div>
+</div>
+
+<!-- ===================== 2 HERO + LINKS ===================== -->
+<div class="blk">
+  <h3>2. Buttons and profile links in the home section</h3>
+  <p class="why">Shown first in a full hero with the new badges and fact cards, using option A. Options B and C below change only the button area. I recommend A: the three actions stay loud, and the icons sit one step quieter right under them.</p>
+
+  <div class="opt">
+    <div class="lbl">A <em>Actions row, then a quiet "Find me on" row of icons</em></div>
+    <div class="hero">
+      <div class="hgrid">
+        <div>
+          <span class="pill"><i></i>Senior Business Intelligence Engineer at Nutanix</span>
+          <h1>Pipelines, models, and dashboards, <span class="teal">built end to end.</span></h1>
+          <p class="lead">Six years across SaaS, analytics consulting, and ad tech, blending Data Engineering, Business Intelligence, and AI driven automation to help organizations make smarter, faster, and more trusted decisions.</p>
+          <div class="row" style="gap:9px">
+            <a class="btn bp">View projects <span>→</span></a>
+            <a class="btn bp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Download resume</a>
+            <a class="btn bs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email me</a>
+          </div>
+          <div class="findme">Find me on
+            <a class="soc" title="LinkedIn"><svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+            <a class="soc" title="GitHub"><img src="https://cdn.simpleicons.org/github/181717" alt=""></a>
+            <a class="soc" title="Tableau Public"><svg viewBox="0 0 24 24"><g fill="#E97627"><rect x="11" y="6.5" width="2" height="11"/><rect x="6.5" y="11" width="11" height="2"/></g><g fill="#1F457E"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="10" y="2.4" width="4" height="1.2"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="10" y="20.4" width="4" height="1.2"/><rect x="2.4" y="10" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="20.4" y="10" width="1.2" height="4"/><rect x="19" y="11.4" width="4" height="1.2"/></g></svg></a>
+          </div>
+        </div>
+        <div class="photo">
+          <img class="p" src="../../../public/profile.jpeg" alt="">
+          <div class="bdg" style="left:-26px;top:22px"><span class="lg"><svg viewBox="0 0 24 24"><g fill="#E97627"><rect x="11" y="6.5" width="2" height="11"/><rect x="6.5" y="11" width="11" height="2"/></g><g fill="#1F457E"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="10" y="2.4" width="4" height="1.2"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="10" y="20.4" width="4" height="1.2"/><rect x="2.4" y="10" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="20.4" y="10" width="1.2" height="4"/><rect x="19" y="11.4" width="4" height="1.2"/></g></svg></span><span><b>Tableau Certified</b>Desktop Specialist</span></div>
+          <div class="bdg" style="right:-22px;top:44%"><span class="lg"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="5" height="11" rx="1.5" fill="#F2C811" opacity=".6"/><rect x="9.5" y="6" width="5" height="15" rx="1.5" fill="#F2C811" opacity=".85"/><rect x="16" y="2" width="5" height="19" rx="1.5" fill="#E8A600"/></svg></span><span><b>Power BI Certified</b>Data Analyst Associate</span></div>
+          <div class="bdg" style="left:-30px;bottom:28px"><span class="lg"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></span><span><b>2x Databricks Certified</b>Data Engineer &amp; Data Analyst</span></div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><small>Current role</small><b>Senior BI Engineer</b></div>
+        <div class="fact"><small>Experience</small><b>6+ years</b></div>
+        <div class="fact"><small>Core stack</small><b>Databricks &amp; SQL &amp; PySpark</b></div>
+        <div class="fact"><small>BI tools</small><b>Power BI &amp; Tableau</b></div>
+      </div>
+    </div>
+    <p class="why" style="margin-top:8px">Badges: I placed three. The Tableau Viz of the Day badge is not shown here, see question 8 at the bottom.</p>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">B <em>One line: three actions, a thin divider, three icons</em></div>
+    <div class="ctabox">
+      <div class="row" style="gap:9px;align-items:center">
+        <a class="btn bp">View projects →</a>
+        <a class="btn bp">Download resume</a>
+        <a class="btn bs">Email me</a>
+        <span class="vr"></span>
+        <a class="soc"><svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a class="soc"><img src="https://cdn.simpleicons.org/github/181717" alt=""></a>
+        <a class="soc"><svg viewBox="0 0 24 24"><g fill="#E97627"><rect x="11" y="6.5" width="2" height="11"/><rect x="6.5" y="11" width="11" height="2"/></g><g fill="#1F457E"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="10" y="2.4" width="4" height="1.2"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="10" y="20.4" width="4" height="1.2"/><rect x="2.4" y="10" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="20.4" y="10" width="1.2" height="4"/><rect x="19" y="11.4" width="4" height="1.2"/></g></svg></a>
+      </div>
+    </div>
+    <p class="why" style="margin-top:8px">Most compact. On a phone the icons drop to their own line.</p>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">C <em>Icons move to the role pill at the top, buttons stay alone</em></div>
+    <div class="ctabox">
+      <div class="row" style="align-items:center;gap:10px">
+        <span class="pill"><i></i>Senior Business Intelligence Engineer at Nutanix</span>
+        <a class="soc" style="width:32px;height:32px;border-radius:99px"><svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a class="soc" style="width:32px;height:32px;border-radius:99px"><img src="https://cdn.simpleicons.org/github/181717" alt=""></a>
+        <a class="soc" style="width:32px;height:32px;border-radius:99px"><svg viewBox="0 0 24 24"><g fill="#E97627"><rect x="11" y="6.5" width="2" height="11"/><rect x="6.5" y="11" width="11" height="2"/></g><g fill="#1F457E"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="10" y="2.4" width="4" height="1.2"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="10" y="20.4" width="4" height="1.2"/><rect x="2.4" y="10" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="20.4" y="10" width="1.2" height="4"/><rect x="19" y="11.4" width="4" height="1.2"/></g></svg></a>
+      </div>
+      <p class="muted" style="font:13px system-ui;margin:10px 0">(headline and lead text sit here)</p>
+      <div class="row" style="gap:9px"><a class="btn bp">View projects →</a><a class="btn bp">Download resume</a><a class="btn bs">Email me</a></div>
+    </div>
+    <p class="why" style="margin-top:8px">Your identity and your profiles sit together at the top. The buttons stay clean, but the icons are further from the actions.</p>
+  </div>
+</div>
+
+<!-- ===================== 3 TABS ===================== -->
+<div class="blk">
+  <h3>3. Project category buttons</h3>
+  <p class="why">All three add the tool logo and a project count. I recommend A: one tidy control, and the counts tell a recruiter where the depth is.</p>
+
+  <div class="opt">
+    <div class="lbl">A <em>Segmented bar with logos and counts</em></div>
+    <div class="site band">
+      <div class="seg">
+        <a class="on">All <span class="cnt">26</span></a>
+        <a><img class="ic" src="https://cdn.simpleicons.org/databricks/FF3621" alt="">Databricks <span class="cnt">11</span></a>
+        <a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL <span class="cnt">1</span></a>
+        <a><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="10" width="5" height="11" rx="1.5" fill="#F2C811" opacity=".6"/><rect x="9.5" y="6" width="5" height="15" rx="1.5" fill="#F2C811" opacity=".85"/><rect x="16" y="2" width="5" height="19" rx="1.5" fill="#E8A600"/></svg>Power BI <span class="cnt">8</span></a>
+        <a><svg class="ic" viewBox="0 0 24 24"><g fill="#E97627"><rect x="11" y="6.5" width="2" height="11"/><rect x="6.5" y="11" width="11" height="2"/></g><g fill="#1F457E"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="10" y="2.4" width="4" height="1.2"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="10" y="20.4" width="4" height="1.2"/><rect x="2.4" y="10" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="20.4" y="10" width="1.2" height="4"/><rect x="19" y="11.4" width="4" height="1.2"/></g></svg>Tableau <span class="cnt">6</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">B <em>Logo tiles, one per category</em></div>
+    <div class="site band">
+      <div class="g5">
+        <div class="tl on"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><b>All</b><span>26 projects</span></div></div>
+        <div class="tl"><span class="lg"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></span><div><b>Databricks</b><span>11 projects</span></div></div>
+        <div class="tl"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><b>SQL</b><span>1 portfolio</span></div></div>
+        <div class="tl"><span class="lg"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="5" height="11" rx="1.5" fill="#F2C811" opacity=".6"/><rect x="9.5" y="6" width="5" height="15" rx="1.5" fill="#F2C811" opacity=".85"/><rect x="16" y="2" width="5" height="19" rx="1.5" fill="#E8A600"/></svg></span><div><b>Power BI</b><span>8 dashboards</span></div></div>
+        <div class="tl"><span class="lg"><svg viewBox="0 0 24 24"><g fill="#E97627"><rect x="11" y="6.5" width="2" height="11"/><rect x="6.5" y="11" width="11" height="2"/></g><g fill="#1F457E"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="10" y="2.4" width="4" height="1.2"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="10" y="20.4" width="4" height="1.2"/><rect x="2.4" y="10" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="20.4" y="10" width="1.2" height="4"/><rect x="19" y="11.4" width="4" height="1.2"/></g></svg></span><div><b>Tableau</b><span>6 dashboards</span></div></div>
+      </div>
+    </div>
+    <p class="why" style="margin-top:8px">The most visual. Takes a full row, and on a phone the tiles stack two by two.</p>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">C <em>Underline tabs with logos</em></div>
+    <div class="site band">
+      <div class="under">
+        <a class="on">All <span class="cnt">26</span></a>
+        <a><img class="ic" src="https://cdn.simpleicons.org/databricks/FF3621" alt="">Databricks <span class="cnt">11</span></a>
+        <a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL <span class="cnt">1</span></a>
+        <a><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="10" width="5" height="11" rx="1.5" fill="#F2C811" opacity=".6"/><rect x="9.5" y="6" width="5" height="15" rx="1.5" fill="#F2C811" opacity=".85"/><rect x="16" y="2" width="5" height="19" rx="1.5" fill="#E8A600"/></svg>Power BI <span class="cnt">8</span></a>
+        <a><svg class="ic" viewBox="0 0 24 24"><g fill="#E97627"><rect x="11" y="6.5" width="2" height="11"/><rect x="6.5" y="11" width="11" height="2"/></g><g fill="#1F457E"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="10" y="2.4" width="4" height="1.2"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="10" y="20.4" width="4" height="1.2"/><rect x="2.4" y="10" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="20.4" y="10" width="1.2" height="4"/><rect x="19" y="11.4" width="4" height="1.2"/></g></svg>Tableau <span class="cnt">6</span></a>
+      </div>
+    </div>
+    <p class="why" style="margin-top:8px">The lightest. Feels like a document, less like buttons.</p>
+  </div>
+</div>
+
+<!-- ===================== 4 CARDS ===================== -->
+<div class="blk">
+  <h3>4. Project tags and the View Project button</h3>
+  <p class="why">Hover any card to see the grey tint and "View details". The first card in each row is frozen in its hover state. A new idea in A: the button says where it goes ("GitHub" for Databricks and SQL, "Live dashboard" for Power BI and Tableau). I recommend A.</p>
+
+  <div class="opt">
+    <div class="lbl">A <em>Logo chips, outline button that names the destination</em></div>
+    <div class="site band"><div class="g3">
+      <div class="pc hov"><div class="th"><img src="https://raw.githubusercontent.com/rishigundla/restaurant-databricks-declarative-pipeline-project/main/assets/restaurant_dlt_architecture.png" alt=""><div class="ov"><span>👁 View details</span></div></div>
+        <div class="pb"><h4>Restaurant Analytics Declarative Pipeline</h4><p>End to end pipeline for restaurant operations analytics with AI powered sentiment analysis.</p></div>
+        <div class="pf"><span class="tgA"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt="">Databricks</span><span class="tgA"><img src="https://cdn.simpleicons.org/apachespark/E25A1C" alt="">PySpark</span>
+          <a class="vA"><img src="https://cdn.simpleicons.org/github/0e1726" alt="">GitHub ↗</a></div></div>
+      <div class="pc"><div class="th"><img src="../../../public/projects/employee-attendance.png" alt=""><div class="ov"><span>👁 View details</span></div></div>
+        <div class="pb"><h4>Employee Attendance Dashboard</h4><p>Interactive HR analytics dashboard using SVG charts to create a calendar style attendance tracker.</p></div>
+        <div class="pf"><span class="tgA"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="5" height="11" rx="1.5" fill="#F2C811" opacity=".6"/><rect x="9.5" y="6" width="5" height="15" rx="1.5" fill="#F2C811" opacity=".85"/><rect x="16" y="2" width="5" height="19" rx="1.5" fill="#E8A600"/></svg>Power BI</span><span class="tgA"><img src="https://cdn.simpleicons.org/figma/F24E1E" alt="">Figma</span>
+          <a class="vA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Live dashboard ↗</a></div></div>
+      <div class="pc"><div class="th"><img src="../../../public/projects/sales-tracker.png" alt=""><div class="ov"><span>👁 View details</span></div></div>
+        <div class="pb"><h4>Sales Performance Tracker</h4><p>Executive sales cockpit with FY comparisons, margin analysis, and geographic insights.</p></div>
+        <div class="pf"><span class="tgA"><svg viewBox="0 0 24 24"><g fill="#E97627"><rect x="11" y="6.5" width="2" height="11"/><rect x="6.5" y="11" width="11" height="2"/></g><g fill="#1F457E"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="10" y="2.4" width="4" height="1.2"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="10" y="20.4" width="4" height="1.2"/><rect x="2.4" y="10" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="20.4" y="10" width="1.2" height="4"/><rect x="19" y="11.4" width="4" height="1.2"/></g></svg>Tableau</span><span class="tgA"><img src="https://cdn.simpleicons.org/figma/F24E1E" alt="">Figma</span>
+          <a class="vA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Live dashboard ↗</a></div></div>
+    </div></div>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">B <em>Main tool as a label on the thumbnail, dark solid button</em></div>
+    <div class="site band"><div class="g3">
+      <div class="pc hov"><div class="th"><img src="https://raw.githubusercontent.com/rishigundla/restaurant-databricks-declarative-pipeline-project/main/assets/restaurant_dlt_architecture.png" alt=""><span class="corner"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt="">Databricks</span><div class="ov"><span>👁 View details</span></div></div>
+        <div class="pb"><h4>Restaurant Analytics Declarative Pipeline</h4><p>End to end pipeline for restaurant operations analytics with AI powered sentiment analysis.</p></div>
+        <div class="pf"><span class="tgB">Databricks</span><span class="tgB">PySpark</span><a class="vB">View project <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+      <div class="pc"><div class="th"><img src="../../../public/projects/employee-attendance.png" alt=""><span class="corner"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="5" height="11" rx="1.5" fill="#F2C811" opacity=".6"/><rect x="9.5" y="6" width="5" height="15" rx="1.5" fill="#F2C811" opacity=".85"/><rect x="16" y="2" width="5" height="19" rx="1.5" fill="#E8A600"/></svg>Power BI</span><div class="ov"><span>👁 View details</span></div></div>
+        <div class="pb"><h4>Employee Attendance Dashboard</h4><p>Interactive HR analytics dashboard using SVG charts to create a calendar style attendance tracker.</p></div>
+        <div class="pf"><span class="tgB">Power BI</span><span class="tgB">Figma</span><a class="vB">View project <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+      <div class="pc"><div class="th"><img src="../../../public/projects/sales-tracker.png" alt=""><span class="corner"><svg viewBox="0 0 24 24"><g fill="#E97627"><rect x="11" y="6.5" width="2" height="11"/><rect x="6.5" y="11" width="11" height="2"/></g><g fill="#1F457E"><rect x="11.4" y="1" width="1.2" height="4"/><rect x="10" y="2.4" width="4" height="1.2"/><rect x="11.4" y="19" width="1.2" height="4"/><rect x="10" y="20.4" width="4" height="1.2"/><rect x="2.4" y="10" width="1.2" height="4"/><rect x="1" y="11.4" width="4" height="1.2"/><rect x="20.4" y="10" width="1.2" height="4"/><rect x="19" y="11.4" width="4" height="1.2"/></g></svg>Tableau</span><div class="ov"><span>👁 View details</span></div></div>
+        <div class="pb"><h4>Sales Performance Tracker</h4><p>Executive sales cockpit with FY comparisons, margin analysis, and geographic insights.</p></div>
+        <div class="pf"><span class="tgB">Tableau</span><span class="tgB">Figma</span><a class="vB">View project <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+    </div></div>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">C <em>Original style code chips, teal text link with a sliding arrow</em></div>
+    <div class="site band"><div class="g3">
+      <div class="pc hov"><div class="th"><img src="https://raw.githubusercontent.com/rishigundla/restaurant-databricks-declarative-pipeline-project/main/assets/restaurant_dlt_architecture.png" alt=""><div class="ov"><span>👁 View details</span></div></div>
+        <div class="pb"><h4>Restaurant Analytics Declarative Pipeline</h4><p>End to end pipeline for restaurant operations analytics with AI powered sentiment analysis.</p></div>
+        <div class="pf"><span class="tgC">Databricks</span><span class="tgC">PySpark</span><a class="vC">View project <span class="ar">→</span></a></div></div>
+      <div class="pc"><div class="th"><img src="../../../public/projects/employee-attendance.png" alt=""><div class="ov"><span>👁 View details</span></div></div>
+        <div class="pb"><h4>Employee Attendance Dashboard</h4><p>Interactive HR analytics dashboard using SVG charts to create a calendar style attendance tracker.</p></div>
+        <div class="pf"><span class="tgC">Power BI</span><span class="tgC">Figma</span><a class="vC">View project <span class="ar">→</span></a></div></div>
+      <div class="pc"><div class="th"><img src="../../../public/projects/sales-tracker.png" alt=""><div class="ov"><span>👁 View details</span></div></div>
+        <div class="pb"><h4>Sales Performance Tracker</h4><p>Executive sales cockpit with FY comparisons, margin analysis, and geographic insights.</p></div>
+        <div class="pf"><span class="tgC">Tableau</span><span class="tgC">Figma</span><a class="vC">View project <span class="ar">→</span></a></div></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===================== 5 CORE STACK YEARS ===================== -->
+<div class="blk">
+  <h3>5. Core stack: the years of experience</h3>
+  <p class="why">The years become the big number on each card. A adds a thin bar so the eye compares tools at a glance. I recommend A.</p>
+  <div class="opt">
+    <div class="lbl">A <em>Big number with a bar</em></div>
+    <div class="site"><div class="g5">
+      <div class="core"><div class="top"><span class="nm">Databricks</span><span class="yr"><b>2+</b><small>years</small></span></div><div class="meter"><i style="width:33%"></i></div><p>Medallion pipelines, Unity Catalog governance, Metric Views and Genie Agents.</p></div>
+      <div class="core"><div class="top"><span class="nm">PySpark</span><span class="yr"><b>2+</b><small>years</small></span></div><div class="meter"><i style="width:33%"></i></div><p>Batch and streaming transformations with Spark Declarative Pipelines.</p></div>
+      <div class="core"><div class="top"><span class="nm">SQL</span><span class="yr"><b>6+</b><small>years</small></span></div><div class="meter"><i style="width:100%"></i></div><p>Star schemas, Gold fact and dimension tables, and SCD Type 2 history.</p></div>
+      <div class="core"><div class="top"><span class="nm">Tableau</span><span class="yr"><b>5+</b><small>years</small></span></div><div class="meter"><i style="width:83%"></i></div><p>Data storytelling dashboards, Tableau Server, and Viz of the Day work.</p></div>
+      <div class="core"><div class="top"><span class="nm">Power BI</span><span class="yr"><b>3+</b><small>years</small></span></div><div class="meter"><i style="width:50%"></i></div><p>Data models with DAX and Power Query, and enterprise dashboards.</p></div>
+    </div></div>
+  </div>
+  <div class="opt">
+    <div class="lbl">B <em>Big number only, no bar</em></div>
+    <div class="site"><div class="g5">
+      <div class="core"><div class="top"><span class="nm">Databricks</span><span class="yr"><b>2+</b><small>years</small></span></div><p>Medallion pipelines, Unity Catalog governance, Metric Views and Genie Agents.</p></div>
+      <div class="core"><div class="top"><span class="nm">PySpark</span><span class="yr"><b>2+</b><small>years</small></span></div><p>Batch and streaming transformations with Spark Declarative Pipelines.</p></div>
+      <div class="core"><div class="top"><span class="nm">SQL</span><span class="yr"><b>6+</b><small>years</small></span></div><p>Star schemas, Gold fact and dimension tables, and SCD Type 2 history.</p></div>
+      <div class="core"><div class="top"><span class="nm">Tableau</span><span class="yr"><b>5+</b><small>years</small></span></div><p>Data storytelling dashboards, Tableau Server, and Viz of the Day work.</p></div>
+      <div class="core"><div class="top"><span class="nm">Power BI</span><span class="yr"><b>3+</b><small>years</small></span></div><p>Data models with DAX and Power Query, and enterprise dashboards.</p></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===================== 6 ALL SKILLS ===================== -->
+<div class="blk">
+  <h3>6. All skills by area</h3>
+  <p class="why">Same five resume groups, same words. Skills that are also in your core stack show in solid teal so they pop. I recommend B: it is the easiest for a recruiter to scan line by line.</p>
+
+  <div class="opt">
+    <div class="lbl">A <em>Area cards with an icon and chips</em></div>
+    <div class="site band"><div class="g3">
+      <div class="area"><div class="ahd"><span class="ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><b>Lakehouse &amp; Data Engineering</b><span>12 skills</span></div></div>
+        <div class="chips"><span class="ch k">PySpark</span><span class="ch k">SQL</span><span class="ch k">Databricks</span><span class="ch">Spark</span><span class="ch">Delta Lake</span><span class="ch">Spark Declarative Pipelines (Lakeflow Pipelines)</span><span class="ch">Lakeflow Jobs</span><span class="ch">Lakeflow Connect</span><span class="ch">Auto Loader</span><span class="ch">CDC</span><span class="ch">ETL</span><span class="ch">Parquet</span></div></div>
+      <div class="area"><div class="ahd"><span class="ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span><div><b>Data Modeling &amp; Governance</b><span>10 skills</span></div></div>
+        <div class="chips"><span class="ch">Unity Catalog</span><span class="ch">Metric Views</span><span class="ch">Data Warehousing</span><span class="ch">Dimensional Modeling</span><span class="ch">Star Schema</span><span class="ch">Medallion Architecture</span><span class="ch">SCD Type 2</span><span class="ch">Row Level Security</span><span class="ch">Column Masking</span><span class="ch">ABAC</span></div></div>
+      <div class="area"><div class="ahd"><span class="ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>BI &amp; Visualization</b><span>10 skills</span></div></div>
+        <div class="chips"><span class="ch k">Power BI</span><span class="ch">DAX</span><span class="ch">Power Query</span><span class="ch k">Tableau</span><span class="ch">LOD Expressions</span><span class="ch">Tableau Server</span><span class="ch">AI/BI Dashboards</span><span class="ch">Data Storytelling</span><span class="ch">Self Service Analytics</span><span class="ch">Figma</span></div></div>
+    </div><p class="muted" style="font:12.5px system-ui;margin:10px 2px 0">(DevOps &amp; Optimization and AI &amp; Productivity follow in a second row.)</p></div>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">B (recommended) <em>One row per area: name and icon on the left, chips on the right</em></div>
+    <div class="site"><div class="rows">
+      <div class="r"><div class="ahd" style="margin:0"><span class="ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><b>Lakehouse &amp; Data Engineering</b><span>12 skills</span></div></div>
+        <div class="chips"><span class="ch k">PySpark</span><span class="ch k">SQL</span><span class="ch k">Databricks</span><span class="ch">Spark</span><span class="ch">Delta Lake</span><span class="ch">Spark Declarative Pipelines (Lakeflow Pipelines)</span><span class="ch">Lakeflow Jobs</span><span class="ch">Lakeflow Connect</span><span class="ch">Auto Loader</span><span class="ch">CDC</span><span class="ch">ETL</span><span class="ch">Parquet</span></div></div>
+      <div class="r"><div class="ahd" style="margin:0"><span class="ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span><div><b>Data Modeling &amp; Governance</b><span>10 skills</span></div></div>
+        <div class="chips"><span class="ch">Unity Catalog</span><span class="ch">Metric Views</span><span class="ch">Data Warehousing</span><span class="ch">Dimensional Modeling</span><span class="ch">Star Schema</span><span class="ch">Medallion Architecture</span><span class="ch">SCD Type 2</span><span class="ch">Row Level Security</span><span class="ch">Column Masking</span><span class="ch">ABAC</span></div></div>
+      <div class="r"><div class="ahd" style="margin:0"><span class="ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.9 10H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><div><b>DevOps &amp; Optimization</b><span>7 skills</span></div></div>
+        <div class="chips"><span class="ch">Databricks Asset Bundles</span><span class="ch">Git</span><span class="ch">CI/CD</span><span class="ch">Liquid Clustering</span><span class="ch">Predictive Optimization</span><span class="ch">Photon</span><span class="ch">Spark Tuning</span></div></div>
+      <div class="r"><div class="ahd" style="margin:0"><span class="ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>BI &amp; Visualization</b><span>10 skills</span></div></div>
+        <div class="chips"><span class="ch k">Power BI</span><span class="ch">DAX</span><span class="ch">Power Query</span><span class="ch k">Tableau</span><span class="ch">LOD Expressions</span><span class="ch">Tableau Server</span><span class="ch">AI/BI Dashboards</span><span class="ch">Data Storytelling</span><span class="ch">Self Service Analytics</span><span class="ch">Figma</span></div></div>
+      <div class="r"><div class="ahd" style="margin:0"><span class="ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg></span><div><b>AI &amp; Productivity</b><span>9 skills</span></div></div>
+        <div class="chips"><span class="ch">Cursor AI</span><span class="ch">Claude Code</span><span class="ch">MCP Integrations</span><span class="ch">Genie Code</span><span class="ch">Genie Agents</span><span class="ch">Genie One</span><span class="ch">Unity Ontology</span><span class="ch">Agile</span><span class="ch">Jira</span></div></div>
+    </div></div>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">C <em>Bento grid: the two biggest areas get wide cards</em></div>
+    <div class="site band"><div class="bento">
+      <div class="area wide"><div class="ahd"><span class="ai">◆</span><div><b>Lakehouse &amp; Data Engineering</b><span>12 skills</span></div></div><div class="chips"><span class="ch k">PySpark</span><span class="ch k">SQL</span><span class="ch k">Databricks</span><span class="ch">Spark</span><span class="ch">Delta Lake</span><span class="ch">Spark Declarative Pipelines (Lakeflow Pipelines)</span><span class="ch">Lakeflow Jobs</span><span class="ch">Lakeflow Connect</span><span class="ch">Auto Loader</span><span class="ch">CDC</span><span class="ch">ETL</span><span class="ch">Parquet</span></div></div>
+      <div class="area"><div class="ahd"><span class="ai">⚙</span><div><b>DevOps &amp; Optimization</b><span>7 skills</span></div></div><div class="chips"><span class="ch">Databricks Asset Bundles</span><span class="ch">Git</span><span class="ch">CI/CD</span><span class="ch">Liquid Clustering</span><span class="ch">Predictive Optimization</span><span class="ch">Photon</span><span class="ch">Spark Tuning</span></div></div>
+      <div class="area"><div class="ahd"><span class="ai">✦</span><div><b>AI &amp; Productivity</b><span>9 skills</span></div></div><div class="chips"><span class="ch">Cursor AI</span><span class="ch">Claude Code</span><span class="ch">MCP Integrations</span><span class="ch">Genie Code</span><span class="ch">Genie Agents</span><span class="ch">Genie One</span><span class="ch">Unity Ontology</span><span class="ch">Agile</span><span class="ch">Jira</span></div></div>
+      <div class="area wide"><div class="ahd"><span class="ai">▮</span><div><b>BI &amp; Visualization</b><span>10 skills</span></div></div><div class="chips"><span class="ch k">Power BI</span><span class="ch">DAX</span><span class="ch">Power Query</span><span class="ch k">Tableau</span><span class="ch">LOD Expressions</span><span class="ch">Tableau Server</span><span class="ch">AI/BI Dashboards</span><span class="ch">Data Storytelling</span><span class="ch">Self Service Analytics</span><span class="ch">Figma</span></div></div>
+    </div><p class="muted" style="font:12.5px system-ui;margin:10px 2px 0">(Data Modeling &amp; Governance fills the last slot.)</p></div>
+  </div>
+</div>
+
+<!-- ===================== 7 CERTS ===================== -->
+<div class="blk">
+  <h3>7. Certifications</h3>
+  <p class="why">All three use the original badge images. To keep every name to 2 lines, the issuer moves to a small label above ("Databricks Certified") and the name below is the rest ("Data Engineer Associate"). Together they read as the full official name. I recommend C: your two Databricks credentials lead, which matches the roles you are targeting.</p>
+
+  <div class="opt">
+    <div class="lbl">A <em>Badge cards with a brand color strip and a Verify footer</em></div>
+    <div class="site band"><div class="g5">
+      <div class="cA"><div class="top" style="background:#ff3621"></div><div class="bimg" style="background:#fff3f1"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></div><div class="eyb">Databricks Certified</div><div class="cn">Data Engineer Associate</div><div class="ver">✓ Verify credential ↗</div></div>
+      <div class="cA"><div class="top" style="background:#ff3621"></div><div class="bimg" style="background:#fff3f1"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></div><div class="eyb">Databricks Certified</div><div class="cn">Data Analyst Associate</div><div class="ver">✓ Verify credential ↗</div></div>
+      <div class="cA"><div class="top" style="background:#E97627"></div><div class="bimg" style="background:#fdf3ec"><img src="../../../public/badges/tableau-desktop-specialist-badge.png" alt=""></div><div class="eyb">Tableau</div><div class="cn">Desktop Specialist</div><div class="ver">✓ Verify credential ↗</div></div>
+      <div class="cA"><div class="top" style="background:#F2C811"></div><div class="bimg" style="background:#fdf9e6"><img src="../../../public/badges/microsoft-certified-associate-badge.svg" alt=""></div><div class="eyb">Microsoft Certified</div><div class="cn">Power BI Data Analyst Associate</div><div class="ver">✓ Verify credential ↗</div></div>
+      <div class="cA"><div class="top" style="background:#0078D4"></div><div class="bimg" style="background:#eef5fc"><img src="../../../public/badges/microsoft-certified-fundamentals-badge.svg" alt=""></div><div class="eyb">Microsoft Certified</div><div class="cn">Azure Data Fundamentals</div><div class="ver">✓ Verify credential ↗</div></div>
+    </div></div>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">B <em>Wide rows in two columns with a Verify button</em></div>
+    <div class="site band"><div class="g2">
+      <div class="cB"><div class="bimg" style="background:#fff3f1"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></div><div><div class="eyb">Databricks Certified</div><div class="cn" style="margin:2px 0 0;min-height:0">Data Engineer Associate</div></div><span class="vb">Verify ↗</span></div>
+      <div class="cB"><div class="bimg" style="background:#fff3f1"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></div><div><div class="eyb">Databricks Certified</div><div class="cn" style="margin:2px 0 0;min-height:0">Data Analyst Associate</div></div><span class="vb">Verify ↗</span></div>
+      <div class="cB"><div class="bimg" style="background:#fdf3ec"><img src="../../../public/badges/tableau-desktop-specialist-badge.png" alt=""></div><div><div class="eyb">Tableau</div><div class="cn" style="margin:2px 0 0;min-height:0">Desktop Specialist</div></div><span class="vb">Verify ↗</span></div>
+      <div class="cB"><div class="bimg" style="background:#fdf9e6"><img src="../../../public/badges/microsoft-certified-associate-badge.svg" alt=""></div><div><div class="eyb">Microsoft Certified</div><div class="cn" style="margin:2px 0 0;min-height:0">Power BI Data Analyst Associate</div></div><span class="vb">Verify ↗</span></div>
+      <div class="cB"><div class="bimg" style="background:#eef5fc"><img src="../../../public/badges/microsoft-certified-fundamentals-badge.svg" alt=""></div><div><div class="eyb">Microsoft Certified</div><div class="cn" style="margin:2px 0 0;min-height:0">Azure Data Fundamentals</div></div><span class="vb">Verify ↗</span></div>
+    </div></div>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">C (recommended) <em>Databricks pair featured large, the other three below</em></div>
+    <div class="site band">
+      <div class="g2" style="margin-bottom:14px">
+        <div class="big"><div class="bimg"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></div><div><div class="eyb">Databricks Certified</div><div class="cn">Data Engineer Associate</div><span class="vb" style="font:700 12.5px system-ui;color:#0f766e">✓ Verify credential ↗</span></div></div>
+        <div class="big"><div class="bimg"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></div><div><div class="eyb">Databricks Certified</div><div class="cn">Data Analyst Associate</div><span class="vb" style="font:700 12.5px system-ui;color:#0f766e">✓ Verify credential ↗</span></div></div>
+      </div>
+      <div class="g3">
+        <div class="cB"><div class="bimg" style="background:#fdf3ec"><img src="../../../public/badges/tableau-desktop-specialist-badge.png" alt=""></div><div><div class="eyb">Tableau</div><div class="cn" style="margin:2px 0 0;min-height:0">Desktop Specialist</div><span style="font:700 12px system-ui;color:#0f766e">Verify ↗</span></div></div>
+        <div class="cB"><div class="bimg" style="background:#fdf9e6"><img src="../../../public/badges/microsoft-certified-associate-badge.svg" alt=""></div><div><div class="eyb">Microsoft Certified</div><div class="cn" style="margin:2px 0 0;min-height:0">Power BI Data Analyst Associate</div><span style="font:700 12px system-ui;color:#0f766e">Verify ↗</span></div></div>
+        <div class="cB"><div class="bimg" style="background:#eef5fc"><img src="../../../public/badges/microsoft-certified-fundamentals-badge.svg" alt=""></div><div><div class="eyb">Microsoft Certified</div><div class="cn" style="margin:2px 0 0;min-height:0">Azure Data Fundamentals</div><span style="font:700 12px system-ui;color:#0f766e">Verify ↗</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="opt">
+    <div class="lbl">Education, now its own section (one design, tell me if you want changes)</div>
+    <div class="site">
+      <p class="eyb" style="margin:0 0 4px">Education</p>
+      <h3 style="font:800 26px system-ui;letter-spacing:-.02em;margin:0 0 16px">Where I studied</h3>
+      <div class="g2">
+        <div class="edu"><span class="ai"><svg class="ic" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span><div><h5>IIIT Bangalore</h5><div class="dg">Post Graduate Program, Data Science</div><p>International Institute of Information Technology Bangalore</p><span class="per">Dec 2021 to Jan 2023</span></div></div>
+        <div class="edu"><span class="ai"><svg class="ic" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span><div><h5>Atharva College of Engineering</h5><div class="dg">Bachelor of Engineering</div><p>Electronics and Telecommunication Engineering</p><span class="per">2016 to 2020</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 8 QUESTIONS ===================== -->
+<div class="blk">
+  <h3>8. Two facts to confirm</h3>
+  <div class="direct">
+    <ol>
+      <li>Tableau Viz of the Day badge: keep it as a fourth photo badge, or drop it now that Tableau Certified is there?</li>
+      <li>Skills under each job (taken from the tools named in each job's bullets):
+        <ul>
+          <li>Nutanix (as today): Databricks, PySpark, SQL, Unity Catalog, Power BI, Tableau, Genie Agents</li>
+          <li>phData: Tableau, Tableau Prep, Power BI, DAX, Power Query, SQL</li>
+          <li>ScatterPie Analytics: Tableau, Tableau Prep, Alteryx, SQL</li>
+          <li>Media.net: SQL, A/B Testing, KPI Reporting, Ad Monetization</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</div>
+
+</div>

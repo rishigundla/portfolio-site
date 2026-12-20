@@ -1,0 +1,222 @@
+<h2>Round 2: your picks applied, plus new ideas for the years</h2>
+<p class="subtitle">Every logo is now the official company logo. Only item 5 needs a pick. Tell me in the terminal, and say if anything else needs a tweak.</p>
+<style>
+  .wrap { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0e1726; }
+  .blk { margin: 34px 0 10px; }
+  .blk > h3 { font: 800 20px system-ui; margin: 0 0 4px; }
+  .blk > p.why { font: 14px/1.5 system-ui; opacity: .8; margin: 0 0 14px; }
+  .opt { margin: 16px 0 22px; }
+  .lbl { font: 700 12.5px system-ui; letter-spacing: .05em; text-transform: uppercase; color: #0f766e; margin: 0 0 8px 2px; }
+  .lbl em { font-style: normal; color: #7c879c; font-weight: 600; text-transform: none; letter-spacing: 0; margin-left: 6px; }
+  .site { background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 26px 28px; }
+  .band { background: #f6f8fb; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .muted { color: #7c879c; }
+  .teal { color: #0f766e; }
+  .ic { width: 18px; height: 18px; flex: none; }
+
+  /* 1 headlines */
+  .hl { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 16px 20px; font: 800 26px/1.15 system-ui; letter-spacing: -.02em; }
+  .hl small { display: block; font: 600 12.5px system-ui; letter-spacing: 0; color: #7c879c; margin-top: 6px; }
+
+  /* hero */
+  .hero { background: linear-gradient(#f1f7f6, #fff); border: 1px solid #e3e8ef; border-radius: 14px; padding: 28px 30px 24px; }
+  .hgrid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; border: 1px solid #e3e8ef; background: #fff; border-radius: 99px; padding: 5px 12px; font: 600 12.5px system-ui; color: #43506a; }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: #0f766e; }
+  .hero h1 { font: 800 36px/1.07 system-ui; letter-spacing: -.03em; margin: 14px 0 12px; }
+  .lead { font: 15px/1.6 system-ui; color: #43506a; margin: 0 0 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; border-radius: 10px; padding: 10px 15px; font: 700 13.5px system-ui; text-decoration: none; border: 1px solid transparent; }
+  .bp { background: #0f766e; color: #fff; box-shadow: 0 4px 12px rgba(15,118,110,.25); }
+  .bs { background: #fff; color: #0e1726; border-color: #e3e8ef; }
+  .soc { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #fff; border: 1px solid #e3e8ef; color: #0e1726; }
+  .soc img, .soc svg { width: 18px; height: 18px; }
+  .soc:hover { border-color: #0f766e; color: #0f766e; }
+  .photo { position: relative; }
+  .photo img.p { width: 100%; aspect-ratio: 1/1.05; object-fit: cover; border-radius: 26px; box-shadow: 0 20px 50px rgba(14,23,38,.14); display: block; }
+  .bdg { position: absolute; background: #fff; border-radius: 14px; padding: 9px 12px; box-shadow: 0 10px 30px rgba(14,23,38,.14); display: flex; gap: 9px; align-items: center; font: 12px/1.3 system-ui; color: #43506a; white-space: nowrap; }
+  .bdg b { display: block; font-size: 13px; color: #0e1726; }
+  .bdg .lg { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: #f6f8fb; flex: none; }
+  .bdg .lg img, .bdg .lg svg { width: 17px; height: 17px; }
+  .facts { display: grid; grid-template-columns: repeat(4, auto); gap: 12px; margin-top: 26px; }
+  .fact { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 12px 16px; box-shadow: 0 1px 2px rgba(14,23,38,.04); }
+  .fact small { display: block; font: 600 12px system-ui; color: #7c879c; }
+  .fact b { font: 700 15.5px system-ui; white-space: nowrap; }
+  .ctabox { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 18px 20px; }
+  .vr { width: 1px; align-self: stretch; background: #e3e8ef; margin: 0 4px; }
+  .findme { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed #e3e8ef; font: 600 12.5px system-ui; color: #7c879c; }
+
+  /* tabs */
+  .seg { display: inline-flex; background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 4px; gap: 2px; }
+  .seg a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 9px; font: 600 13.5px system-ui; color: #43506a; text-decoration: none; }
+  .seg a.on { background: #0e1726; color: #fff; }
+  .cnt { font: 700 11px system-ui; background: #f1f4f8; color: #43506a; border-radius: 99px; padding: 1px 7px; }
+  .on .cnt { background: rgba(255,255,255,.18); color: #fff; }
+  .tl { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 13px 14px; display: flex; gap: 10px; align-items: center; }
+  .tl b { display: block; font: 700 14px system-ui; }
+  .tl span { font: 12px system-ui; color: #7c879c; }
+  .tl.on { border: 2px solid #0f766e; background: #f1f7f6; padding: 12px 13px; }
+  .tl .lg { width: 34px; height: 34px; border-radius: 9px; background: #f6f8fb; display: grid; place-items: center; flex: none; }
+  .tl .lg img, .tl .lg svg { width: 20px; height: 20px; }
+  .under { display: flex; gap: 26px; border-bottom: 1px solid #e3e8ef; }
+  .under a { display: inline-flex; align-items: center; gap: 7px; padding: 0 2px 11px; font: 600 14px system-ui; color: #43506a; text-decoration: none; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+  .under a.on { color: #0e1726; border-color: #0f766e; }
+  .under .on .cnt { background: #f1f7f6; color: #0f766e; }
+
+  /* project cards */
+  .pc { background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(14,23,38,.05), 0 8px 24px rgba(14,23,38,.06); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; cursor: pointer; }
+  .pc:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(14,23,38,.12); }
+  .th { position: relative; aspect-ratio: 16/9; background: #f6f8fb; overflow: hidden; }
+  .th img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .35s; }
+  .ov { position: absolute; inset: 0; background: rgba(14,23,38,.55); display: grid; place-items: center; opacity: 0; transition: opacity .2s; }
+  .ov span { display: inline-flex; gap: 7px; align-items: center; background: #fff; color: #0e1726; font: 700 13px system-ui; padding: 8px 14px; border-radius: 99px; }
+  .pc:hover .ov, .pc.hov .ov { opacity: 1; }
+  .pc:hover .th img, .pc.hov .th img { transform: scale(1.03); }
+  .pb { padding: 15px 18px 0; }
+  .pb h4 { margin: 0 0 6px; font: 700 16px system-ui; }
+  .pb p { margin: 0; font: 13.5px/1.5 system-ui; color: #43506a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pf { margin-top: auto; padding: 14px 18px 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tgA { display: inline-flex; align-items: center; gap: 5px; font: 600 12px system-ui; color: #0e1726; background: #f6f8fb; border: 1px solid #e3e8ef; border-radius: 99px; padding: 3px 9px 3px 6px; }
+  .tgA img, .tgA svg { width: 13px; height: 13px; }
+  .corner { position: absolute; left: 10px; top: 10px; display: inline-flex; gap: 6px; align-items: center; background: rgba(255,255,255,.95); border-radius: 99px; padding: 4px 10px 4px 6px; font: 700 11.5px system-ui; box-shadow: 0 2px 8px rgba(14,23,38,.12); }
+  .corner img, .corner svg { width: 14px; height: 14px; }
+  .tgB { font: 600 11.5px ui-monospace, Consolas, monospace; color: #43506a; }
+  .tgB + .tgB::before { content: '/'; margin-right: 6px; color: #c3cad6; }
+  .tgC { font: 600 11.5px ui-monospace, Consolas, monospace; color: #0e5a54; background: #f1f7f6; border-radius: 6px; padding: 3px 8px; }
+  .vA { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #0e1726; color: #0e1726; border-radius: 9px; padding: 6px 11px; font: 700 12.5px system-ui; text-decoration: none; }
+  .vA:hover { background: #0e1726; color: #fff; }
+  .vA svg, .vA img { width: 14px; height: 14px; }
+  .vB { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; background: #0e1726; color: #fff; border-radius: 9px; padding: 7px 12px; font: 700 12.5px system-ui; text-decoration: none; }
+  .vC { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; color: #0f766e; font: 700 13px system-ui; text-decoration: none; }
+  .vC .ar { transition: transform .2s; }
+  .pc:hover .vC .ar { transform: translateX(3px); }
+
+  /* skills */
+  .core { background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 16px; }
+  .core .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .core .nm { font: 700 15.5px system-ui; }
+  .yr { text-align: right; line-height: 1; }
+  .yr b { font: 800 30px system-ui; color: #0f766e; letter-spacing: -.02em; }
+  .yr small { display: block; font: 600 11.5px system-ui; color: #7c879c; margin-top: 3px; }
+  .core p { margin: 10px 0 0; font: 13px/1.5 system-ui; color: #43506a; }
+  .meter { height: 5px; border-radius: 9px; background: #eef2f6; margin-top: 12px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: #0f766e; border-radius: 9px; }
+  .area { background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 16px; }
+  .ahd { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .ahd .ai { width: 34px; height: 34px; border-radius: 10px; background: #f1f7f6; color: #0f766e; display: grid; place-items: center; flex: none; }
+  .ahd b { font: 700 14.5px system-ui; display: block; }
+  .ahd span { font: 12px system-ui; color: #7c879c; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ch { font: 600 12.5px system-ui; color: #43506a; background: #f6f8fb; border: 1px solid #e3e8ef; border-radius: 8px; padding: 4px 9px; }
+  .ch.k { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .rows .r { display: grid; grid-template-columns: 230px 1fr; gap: 18px; padding: 16px 4px; border-top: 1px solid #e3e8ef; align-items: start; }
+  .rows .r:first-child { border-top: 0; }
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .bento .wide { grid-column: span 2; }
+
+  /* certs */
+  .cA { background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(14,23,38,.05), 0 8px 24px rgba(14,23,38,.06); overflow: hidden; text-align: center; display: flex; flex-direction: column; }
+  .cA .top { height: 6px; }
+  .cA .bimg { width: 76px; height: 76px; margin: 20px auto 12px; border-radius: 18px; display: grid; place-items: center; }
+  .cA .bimg img { width: 58px; height: 58px; object-fit: contain; }
+  .eyb { font: 700 11px system-ui; letter-spacing: .06em; text-transform: uppercase; color: #7c879c; }
+  .cn { font: 700 14.5px/1.3 system-ui; color: #0e1726; margin: 4px 12px 0; min-height: 2.6em; }
+  .ver { margin-top: auto; border-top: 1px solid #eef1f4; padding: 10px; font: 700 12.5px system-ui; color: #0f766e; display: flex; gap: 6px; justify-content: center; align-items: center; }
+  .cB { background: #fff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; }
+  .cB .bimg { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+  .cB .bimg img { width: 44px; height: 44px; object-fit: contain; }
+  .cB .vb { margin-left: auto; flex: none; font: 700 12.5px system-ui; color: #0f766e; border: 1px solid #c7ebe4; background: #f1f7f6; border-radius: 9px; padding: 7px 11px; display: inline-flex; gap: 5px; align-items: center; }
+  .big { background: #fff; border-radius: 18px; box-shadow: 0 1px 2px rgba(14,23,38,.05), 0 10px 30px rgba(14,23,38,.08); padding: 20px 22px; display: flex; gap: 18px; align-items: center; position: relative; overflow: hidden; }
+  .big::after { content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,54,33,.06); }
+  .big .bimg { width: 80px; height: 80px; border-radius: 20px; background: #fff3f1; display: grid; place-items: center; flex: none; }
+  .big .bimg img { width: 54px; }
+  .big .cn { margin: 4px 0 6px; font-size: 17px; min-height: 0; }
+  .edu { background: #fff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 20px 22px; display: flex; gap: 16px; }
+  .edu .ai { width: 46px; height: 46px; border-radius: 12px; background: #f1f7f6; color: #0f766e; display: grid; place-items: center; flex: none; }
+  .edu h5 { margin: 0; font: 700 16px system-ui; }
+  .edu .dg { font: 700 13.5px system-ui; color: #0f766e; margin: 3px 0 1px; }
+  .edu p { margin: 0; font: 13.5px system-ui; color: #43506a; }
+  .edu .per { display: inline-block; margin-top: 10px; font: 600 12px system-ui; color: #43506a; background: #f6f8fb; border: 1px solid #e3e8ef; border-radius: 99px; padding: 3px 10px; }
+  .direct { background: #f1f7f6; border: 1px solid #c7ebe4; border-radius: 12px; padding: 14px 18px; font: 14px/1.6 system-ui; }
+  .direct ol { margin: 6px 0 0; padding-left: 20px; }
+</style>
+<style>
+  .hero h1 { font-size: 34px; }
+  .bdg .lg img { width: 18px; height: 18px; }
+  .soc img { width: 20px; height: 20px; }
+  .ya { background:#fff; border:1px solid #e3e8ef; border-radius:14px; padding:16px; display:flex; flex-direction:column; }
+  .ya .hd { display:flex; gap:10px; align-items:center; }
+  .ya .hd .lg { width:34px; height:34px; border-radius:9px; background:#f6f8fb; display:grid; place-items:center; flex:none; }
+  .ya .hd .lg img, .ya .hd .lg svg { width:20px; height:20px; }
+  .ya .hd b { font:700 15.5px system-ui; }
+  .ya p { margin:10px 0 14px; font:13px/1.5 system-ui; color:#43506a; }
+  .ya .ft { margin-top:auto; border-top:1px solid #eef1f4; padding-top:11px; display:flex; justify-content:space-between; align-items:baseline; }
+  .ya .ft small { font:600 12px system-ui; color:#7c879c; }
+  .ya .ft strong { font:800 19px system-ui; color:#0e1726; letter-spacing:-.01em; }
+  .ya .ft strong em { font-style:normal; color:#0f766e; }
+  .yb .hd { display:grid; grid-template-columns:auto 1fr; }
+  .yb .hd .yp { grid-column:1/-1; justify-self:start; margin:12px 0 0 !important; }
+  .yb .yp { margin-left:auto; font:700 13.5px system-ui; color:#0e5a54; background:#f1f7f6; border:1px solid #c7ebe4; border-radius:99px; padding:4px 11px; white-space:nowrap; }
+  .chart { background:#fff; border:1px solid #e3e8ef; border-radius:16px; padding:8px 22px; }
+  .cr { display:grid; grid-template-columns:170px 1fr 1.25fr; gap:22px; align-items:center; padding:14px 0; border-top:1px solid #eef1f4; }
+  .cr:first-child { border-top:0; }
+  .cr .nm { display:flex; gap:10px; align-items:center; font:700 15px system-ui; }
+  .cr .nm .lg { width:32px; height:32px; border-radius:9px; background:#f6f8fb; display:grid; place-items:center; }
+  .cr .nm img, .cr .nm svg { width:19px; height:19px; }
+  .bar { display:flex; align-items:center; gap:10px; }
+  .bar i { display:block; height:12px; border-radius:6px; background:linear-gradient(90deg,#0f766e,#14a394); }
+  .bar b { font:800 15px system-ui; white-space:nowrap; }
+  .cr p { margin:0; font:13px/1.5 system-ui; color:#43506a; }
+  .big.tb::after { background: rgba(233,118,39,.09); } .big.tb .bimg { background:#fdf3ec; }
+  .big.pb::after { background: rgba(242,200,17,.14); } .big.pb .bimg { background:#fdf9e6; }
+  .big.az::after { background: rgba(0,120,212,.09); } .big.az .bimg { background:#eef5fc; }
+  .big.sm { padding:16px 18px; gap:14px; }
+  .big.sm .bimg { width:60px; height:60px; border-radius:16px; }
+  .big.sm .bimg img { width:46px; }
+  .big.sm .cn { font-size:15px; }
+  .big.sm::after { width:110px; height:110px; right:-30px; top:-30px; }
+</style>
+
+<div class="wrap">
+
+<div class="blk"><h3>Home section (your headline, option B row, four badges)</h3>
+<p class="why">Email is now an icon like the others. Your address is a Gmail address, so it uses the Gmail logo. Hover the icons to see their names.</p>
+<div class="hero"><div class="hgrid"><div>
+  <span class="pill"><i></i>Senior Business Intelligence Engineer at Nutanix</span>
+  <h1>Data Engineering and Analytics, <span class="teal">built end to end from raw data to trusted insights</span></h1>
+  <p class="lead">Six years across SaaS, analytics consulting, and ad tech, blending Data Engineering, Business Intelligence, and AI driven automation to help organizations make smarter, faster, and more trusted decisions.</p>
+  <div class="row" style="gap:9px;align-items:center">
+    <a class="btn bp">View projects →</a>
+    <a class="btn bp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Download resume</a>
+    <span class="vr"></span>
+    <a class="soc" title="Email"><img src="https://api.iconify.design/logos/google-gmail.svg" alt=""></a><a class="soc" title="LinkedIn"><img src="https://api.iconify.design/logos/linkedin-icon.svg" alt=""></a><a class="soc" title="GitHub"><img src="https://api.iconify.design/logos/github-icon.svg" alt=""></a><a class="soc" title="Tableau Public"><img src="https://api.iconify.design/logos/tableau-icon.svg" alt=""></a>
+  </div></div>
+  <div class="photo"><img class="p" src="../../../public/profile.jpeg" alt="">
+    <div class="bdg" style="left:-26px;top:20px"><span class="lg"><img src="https://api.iconify.design/logos/tableau-icon.svg" alt=""></span><span><b>Tableau Viz of the Day</b>Featured author</span></div>
+    <div class="bdg" style="right:-22px;top:22%"><span class="lg"><img src="https://api.iconify.design/logos/tableau-icon.svg" alt=""></span><span><b>Tableau Certified</b>Desktop Specialist</span></div>
+    <div class="bdg" style="right:-22px;top:58%"><span class="lg"><img src="https://api.iconify.design/logos/microsoft-power-bi.svg" alt=""></span><span><b>Power BI Certified</b>Data Analyst Associate</span></div>
+    <div class="bdg" style="left:-30px;bottom:26px"><span class="lg"><img src="https://api.iconify.design/logos/databricks-icon.svg" alt=""></span><span><b>2x Databricks Certified</b>Data Engineer &amp; Data Analyst</span></div>
+  </div></div>
+  <div class="facts"><div class="fact"><small>Current role</small><b>Senior BI Engineer</b></div><div class="fact"><small>Experience</small><b>6+ years</b></div><div class="fact"><small>Core stack</small><b>Databricks &amp; SQL &amp; PySpark</b></div><div class="fact"><small>BI tools</small><b>Power BI &amp; Tableau</b></div></div>
+</div>
+<p class="why" style="margin-top:8px">On a phone the four badges sit in a 2 by 2 grid under the photo, so none covers your face.</p></div>
+
+<div class="blk"><h3>Project categories (option C) and cards (option A)</h3>
+<p class="why">SQL has no company logo, so it keeps the database symbol. Hover a card for the grey tint.</p>
+<div class="site band"><div class="under" style="margin-bottom:22px"><a class="on">All <span class="cnt">26</span></a><a><img class="ic" src="https://api.iconify.design/logos/databricks-icon.svg" alt="">Databricks <span class="cnt">11</span></a><a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL <span class="cnt">1</span></a><a><img class="ic" src="https://api.iconify.design/logos/microsoft-power-bi.svg" alt="">Power BI <span class="cnt">8</span></a><a><img class="ic" src="https://api.iconify.design/logos/tableau-icon.svg" alt="">Tableau <span class="cnt">6</span></a></div><div class="g3"><div class="pc"><div class="th"><img src="https://raw.githubusercontent.com/rishigundla/restaurant-databricks-declarative-pipeline-project/main/assets/restaurant_dlt_architecture.png" alt=""><div class="ov"><span>👁 View details</span></div></div><div class="pb"><h4>Restaurant Analytics Declarative Pipeline</h4><p>End to end pipeline for restaurant operations analytics with AI powered sentiment analysis.</p></div><div class="pf"><span class="tgA"><img src="https://api.iconify.design/logos/databricks-icon.svg" alt="">Databricks</span><span class="tgA"><img src="https://cdn.simpleicons.org/apachespark/E25A1C" alt="">PySpark</span><a class="vA"><img src="https://api.iconify.design/logos/github-icon.svg" alt="">GitHub ↗</a></div></div><div class="pc"><div class="th"><img src="../../../public/projects/employee-attendance.png" alt=""><div class="ov"><span>👁 View details</span></div></div><div class="pb"><h4>Employee Attendance Dashboard</h4><p>Interactive HR analytics dashboard using SVG charts to create a calendar style attendance tracker.</p></div><div class="pf"><span class="tgA"><img src="https://api.iconify.design/logos/microsoft-power-bi.svg" alt="">Power BI</span><span class="tgA"><img src="https://api.iconify.design/logos/figma.svg" alt="">Figma</span><a class="vA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Live dashboard ↗</a></div></div><div class="pc"><div class="th"><img src="../../../public/projects/sales-tracker.png" alt=""><div class="ov"><span>👁 View details</span></div></div><div class="pb"><h4>Sales Performance Tracker</h4><p>Executive sales cockpit with FY comparisons, margin analysis, and geographic insights.</p></div><div class="pf"><span class="tgA"><img src="https://api.iconify.design/logos/tableau-icon.svg" alt="">Tableau</span><span class="tgA"><img src="https://api.iconify.design/logos/figma.svg" alt="">Figma</span><a class="vA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Live dashboard ↗</a></div></div></div></div></div>
+
+<div class="blk"><h3>5. Core stack years: three new ideas</h3>
+<p class="why">Each card now has the tool logo. I recommend C: it reads like one of your dashboards, and the bars compare the tools at a glance.</p>
+<div class="opt"><div class="lbl">A <em>Experience as a footer row on each card</em></div><div class="site"><div class="g5"><div class="ya"><div class="hd"><span class="lg"><img src="https://api.iconify.design/logos/databricks-icon.svg" alt=""></span><b>Databricks</b></div><p>Medallion pipelines, Unity Catalog governance, Metric Views and Genie Agents.</p><div class="ft"><small>Experience</small><strong><em>2+</em> years</strong></div></div><div class="ya"><div class="hd"><span class="lg"><img src="https://cdn.simpleicons.org/apachespark/E25A1C" alt=""></span><b>PySpark</b></div><p>Batch and streaming transformations with Spark Declarative Pipelines.</p><div class="ft"><small>Experience</small><strong><em>2+</em> years</strong></div></div><div class="ya"><div class="hd"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>SQL</b></div><p>Star schemas, Gold fact and dimension tables, and SCD Type 2 history.</p><div class="ft"><small>Experience</small><strong><em>6+</em> years</strong></div></div><div class="ya"><div class="hd"><span class="lg"><img src="https://api.iconify.design/logos/tableau-icon.svg" alt=""></span><b>Tableau</b></div><p>Data storytelling dashboards, Tableau Server, and Viz of the Day work.</p><div class="ft"><small>Experience</small><strong><em>5+</em> years</strong></div></div><div class="ya"><div class="hd"><span class="lg"><img src="https://api.iconify.design/logos/microsoft-power-bi.svg" alt=""></span><b>Power BI</b></div><p>Data models with DAX and Power Query, and enterprise dashboards.</p><div class="ft"><small>Experience</small><strong><em>3+</em> years</strong></div></div></div></div></div>
+<div class="opt"><div class="lbl">B <em>Years as a teal pill next to the tool name</em></div><div class="site"><div class="g5"><div class="ya yb"><div class="hd"><span class="lg"><img src="https://api.iconify.design/logos/databricks-icon.svg" alt=""></span><b>Databricks</b><span class="yp">2+ years</span></div><p style="margin-bottom:0">Medallion pipelines, Unity Catalog governance, Metric Views and Genie Agents.</p></div><div class="ya yb"><div class="hd"><span class="lg"><img src="https://cdn.simpleicons.org/apachespark/E25A1C" alt=""></span><b>PySpark</b><span class="yp">2+ years</span></div><p style="margin-bottom:0">Batch and streaming transformations with Spark Declarative Pipelines.</p></div><div class="ya yb"><div class="hd"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>SQL</b><span class="yp">6+ years</span></div><p style="margin-bottom:0">Star schemas, Gold fact and dimension tables, and SCD Type 2 history.</p></div><div class="ya yb"><div class="hd"><span class="lg"><img src="https://api.iconify.design/logos/tableau-icon.svg" alt=""></span><b>Tableau</b><span class="yp">5+ years</span></div><p style="margin-bottom:0">Data storytelling dashboards, Tableau Server, and Viz of the Day work.</p></div><div class="ya yb"><div class="hd"><span class="lg"><img src="https://api.iconify.design/logos/microsoft-power-bi.svg" alt=""></span><b>Power BI</b><span class="yp">3+ years</span></div><p style="margin-bottom:0">Data models with DAX and Power Query, and enterprise dashboards.</p></div></div></div></div>
+<div class="opt"><div class="lbl">C (recommended) <em>One chart: a bar per tool, years at the end of the bar</em></div><div class="site band"><div class="chart"><div class="cr"><div class="nm"><span class="lg"><img src="https://api.iconify.design/logos/databricks-icon.svg" alt=""></span>Databricks</div><div class="bar"><i style="width:26%"></i><b>2+ years</b></div><p>Medallion pipelines, Unity Catalog governance, Metric Views and Genie Agents.</p></div><div class="cr"><div class="nm"><span class="lg"><img src="https://cdn.simpleicons.org/apachespark/E25A1C" alt=""></span>PySpark</div><div class="bar"><i style="width:26%"></i><b>2+ years</b></div><p>Batch and streaming transformations with Spark Declarative Pipelines.</p></div><div class="cr"><div class="nm"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>SQL</div><div class="bar"><i style="width:78%"></i><b>6+ years</b></div><p>Star schemas, Gold fact and dimension tables, and SCD Type 2 history.</p></div><div class="cr"><div class="nm"><span class="lg"><img src="https://api.iconify.design/logos/tableau-icon.svg" alt=""></span>Tableau</div><div class="bar"><i style="width:65%"></i><b>5+ years</b></div><p>Data storytelling dashboards, Tableau Server, and Viz of the Day work.</p></div><div class="cr"><div class="nm"><span class="lg"><img src="https://api.iconify.design/logos/microsoft-power-bi.svg" alt=""></span>Power BI</div><div class="bar"><i style="width:39%"></i><b>3+ years</b></div><p>Data models with DAX and Power Query, and enterprise dashboards.</p></div></div></div>
+<p class="why" style="margin-top:8px">On a phone each row stacks: logo and name, then the bar, then the description.</p></div></div>
+
+<div class="blk"><h3>Certifications (option C, the circle on every card)</h3>
+<p class="why">Each card gets the circle in its brand color: Databricks red, Tableau orange, Power BI yellow, Azure blue.</p>
+<div class="site band"><div class="g2" style="margin-bottom:14px"><div class="big "><div class="bimg"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></div><div><div class="eyb">Databricks Certified</div><div class="cn">Data Engineer Associate</div><span style="font:700 12.5px system-ui;color:#0f766e">✓ Verify credential ↗</span></div></div><div class="big "><div class="bimg"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt=""></div><div><div class="eyb">Databricks Certified</div><div class="cn">Data Analyst Associate</div><span style="font:700 12.5px system-ui;color:#0f766e">✓ Verify credential ↗</span></div></div></div><div class="g3"><div class="big tb sm"><div class="bimg"><img src="../../../public/badges/tableau-desktop-specialist-badge.png" alt=""></div><div><div class="eyb">Tableau</div><div class="cn">Desktop Specialist</div><span style="font:700 12px system-ui;color:#0f766e">Verify ↗</span></div></div><div class="big pb sm"><div class="bimg"><img src="../../../public/badges/microsoft-certified-associate-badge.svg" alt=""></div><div><div class="eyb">Microsoft Certified</div><div class="cn">Power BI Data Analyst Associate</div><span style="font:700 12px system-ui;color:#0f766e">Verify ↗</span></div></div><div class="big az sm"><div class="bimg"><img src="../../../public/badges/microsoft-certified-fundamentals-badge.svg" alt=""></div><div><div class="eyb">Microsoft Certified</div><div class="cn">Azure Data Fundamentals</div><span style="font:700 12px system-ui;color:#0f766e">Verify ↗</span></div></div></div></div></div>
+
+</div>
