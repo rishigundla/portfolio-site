@@ -13,14 +13,6 @@ section[id],
   scroll-margin-top: 84px;
 }
 
-/* On phones the top bar wraps to two rows, so sections land lower. */
-@media (max-width: 639px) {
-  section[id],
-  [id='education'] {
-    scroll-margin-top: 124px;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

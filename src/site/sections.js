@@ -1,4 +1,5 @@
 export const SECTIONS = [
+  { id: 'overview', label: 'Overview', path: '/' },
   { id: 'experience', label: 'Experience', path: '/experience' },
   { id: 'projects', label: 'Projects', path: '/projects' },
   { id: 'skills', label: 'Skills', path: '/skills' },

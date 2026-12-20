@@ -37,7 +37,7 @@ const topLink = (name) => screen.getByRole('navigation', { name: 'Main' }).query
 describe('one page', () => {
   test('renders every section and lands on the addressed one', () => {
     renderAt('/skills')
-    for (const id of ['experience', 'projects', 'skills', 'certifications', 'education']) {
+    for (const id of ['overview', 'experience', 'projects', 'skills', 'certifications', 'education']) {
       expect(document.getElementById(id), id).not.toBeNull()
     }
     expect(document.getElementById('contact')).toBeNull()
@@ -87,10 +87,10 @@ describe('top bar navigation', () => {
     expect(probe()).toHaveTextContent('/skills')
     expect(document.getElementById('skills')).not.toBeNull()
   })
-  test('the name link scrolls to the top and replaces the address', async () => {
+  test('the Overview link scrolls to the top and replaces the address', async () => {
     const spy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     renderAt('/skills')
-    await userEvent.click(screen.getByRole('link', { name: 'Rishikesh Gundla' }))
+    await userEvent.click(screen.getByRole('link', { name: 'Overview' }))
     expect(spy).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })
     expect(probe()).toHaveTextContent('/')
     expect(probe()).toHaveAttribute('data-type', 'REPLACE')

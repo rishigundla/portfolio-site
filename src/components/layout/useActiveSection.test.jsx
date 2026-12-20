@@ -53,4 +53,12 @@ describe('useActiveSection', () => {
     expect(screen.getByTestId('active')).toHaveTextContent('projects')
     style.remove()
   })
+  test('the home section counts as Overview at the top of the page', () => {
+    const hero = document.createElement('div')
+    hero.id = 'overview'
+    document.body.appendChild(hero)
+    setup({ overview: 0, experience: 700, projects: 1500, skills: 2300, certifications: 3100, education: 3900 })
+    expect(screen.getByTestId('active')).toHaveTextContent('overview')
+    hero.remove()
+  })
 })

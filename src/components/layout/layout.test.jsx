@@ -10,11 +10,40 @@ afterEach(() => {
 })
 
 describe('TopBar', () => {
-  test('shows the five section links in order and no Resume button', () => {
+  test('shows Overview and the five section links in a floating pill, with no name and no Resume button', () => {
     render(<MemoryRouter><TopBar /></MemoryRouter>)
-    const links = screen.getByRole('navigation', { name: 'Main' }).querySelectorAll('a')
-    expect([...links].map((a) => a.textContent)).toEqual(['Experience', 'Projects', 'Skills', 'Certifications', 'Education'])
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const links = nav.querySelectorAll('a')
+    expect([...links].map((a) => a.textContent)).toEqual([
+      'Overview',
+      'Experience',
+      'Projects',
+      'Skills',
+      'Certifications',
+      'Education',
+    ])
+    expect(links[0]).toHaveAttribute('href', '/')
+    expect(screen.queryByRole('link', { name: 'Rishikesh Gundla' })).toBeNull()
     expect(screen.queryByRole('link', { name: 'Resume' })).toBeNull()
+    expect(nav).toHaveClass('rounded-full', 'backdrop-blur-md', 'overflow-x-auto')
+  })
+  test('stays on screen while scrolling', () => {
+    render(<MemoryRouter><TopBar /></MemoryRouter>)
+    expect(screen.getByRole('banner')).toHaveClass('fixed', 'top-0')
+  })
+  test('the current section is a teal pill', () => {
+    render(<MemoryRouter><TopBar active="skills" /></MemoryRouter>)
+    expect(screen.getByRole('link', { name: 'Skills' })).toHaveClass('bg-accent', 'text-white')
+    expect(screen.getByRole('link', { name: 'Overview' })).not.toHaveClass('bg-accent')
+  })
+  test('on a narrow screen the current link scrolls into view inside the pill', () => {
+    const { rerender } = render(<MemoryRouter><TopBar active="overview" /></MemoryRouter>)
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    Object.defineProperty(nav, 'scrollWidth', { value: 600, configurable: true })
+    Object.defineProperty(nav, 'clientWidth', { value: 340, configurable: true })
+    nav.scrollTo = vi.fn()
+    rerender(<MemoryRouter><TopBar active="education" /></MemoryRouter>)
+    expect(nav.scrollTo).toHaveBeenCalled()
   })
 })
 

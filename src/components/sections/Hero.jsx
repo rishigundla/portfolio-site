@@ -31,7 +31,7 @@ export default function Hero() {
   }
 
   return (
-    <div className="bg-gradient-to-b from-tint to-white pb-20 pt-14 sm:pt-[72px]">
+    <div id="overview" className="bg-gradient-to-b from-tint to-white pb-20 pt-24 sm:pt-[120px]">
       <div className={`${container} grid items-center gap-12 md:grid-cols-[1.25fr_1fr] md:gap-16`}>
         <div data-reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[13.5px] font-semibold text-body">
