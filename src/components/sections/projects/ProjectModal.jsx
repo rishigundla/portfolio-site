@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { panel } from '../../ui'
+import { card } from '../../ui'
 
 export default function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null)
@@ -46,7 +46,7 @@ export default function ProjectModal({ project, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`${panel} relative z-10 max-h-[80vh] w-full max-w-2xl overflow-y-auto p-6 sm:p-8`}
+        className={`${card} relative z-10 max-h-[80vh] w-full max-w-2xl overflow-y-auto p-6 sm:p-8`}
       >
         <button
           ref={closeRef}
@@ -78,7 +78,7 @@ export default function ProjectModal({ project, onClose }) {
               href={project.projectLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-chip-ink"
+              className="rounded-btn bg-accent px-5 py-2.5 text-sm font-bold text-white hover:bg-accentDark"
             >
               View Project ↗
             </a>

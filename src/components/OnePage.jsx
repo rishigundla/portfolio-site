@@ -6,7 +6,7 @@ import { scrollToSection } from '../site/scroll'
 import { useReveal } from '../site/useReveal'
 import Hero from './sections/Hero'
 import ExperienceSection from './sections/ExperienceSection'
-import ProjectsPage from './pages/ProjectsPage'
+import ProjectsSection from './sections/ProjectsSection'
 import SkillsPage from './pages/SkillsPage'
 import CertificationsPage from './pages/CertificationsPage'
 import ContactPage from './pages/ContactPage'
@@ -25,12 +25,11 @@ export default function OnePage({ route }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const projectsRoute = route.kind === 'projects' || route.kind === 'project' ? route : getRoute('/projects')
   return (
     <>
       <Hero />
       <ExperienceSection />
-      <section id="projects" className={`${wrap} py-16`}><ProjectsPage route={projectsRoute} /></section>
+      <ProjectsSection route={route} />
       <section id="skills" className={`${wrap} py-16`}><SkillsPage route={getRoute('/skills')} /></section>
       <section id="certifications" className={`${wrap} py-16`}><CertificationsPage route={getRoute('/certifications')} /></section>
       <section id="contact" className={`${wrap} py-16`}><ContactPage route={getRoute('/contact')} /></section>

@@ -137,3 +137,19 @@ describe('ProjectCard image that failed before hydration', () => {
     expect(screen.getByTestId('thumb-fallback')).toBeInTheDocument()
   })
 })
+
+describe('ProjectsSection on the one page', () => {
+  test('keeps the chosen tab after moving to another section', async () => {
+    renderAt('/projects')
+    await userEvent.click(screen.getByRole('tab', { name: 'SQL' }))
+    const skills = screen.getByRole('navigation', { name: 'Main' }).querySelector('a[href="/skills"]')
+    await userEvent.click(skills)
+    expect(path()).toBe('/skills')
+    expect(screen.getByRole('tab', { name: /SQL/ })).toHaveAttribute('aria-selected', 'true')
+  })
+  test('shows the heading and the intro for the active tab', () => {
+    renderAt('/projects/sql')
+    expect(screen.getByRole('heading', { level: 2, name: 'Things I have built' })).toBeInTheDocument()
+    expect(screen.getByText(/Real world SQL analysis projects with exploratory data analysis/)).toBeInTheDocument()
+  })
+})

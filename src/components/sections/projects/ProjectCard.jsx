@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { panel } from '../../ui'
+import { card, cardLift } from '../../ui'
 
 export default function ProjectCard({ project, onOpen }) {
   const [imgError, setImgError] = useState(false)
@@ -11,7 +11,7 @@ export default function ProjectCard({ project, onOpen }) {
   return (
     <article
       onClick={onOpen}
-      className={`${panel} flex cursor-pointer flex-col overflow-hidden hover:border-accent`}
+      className={`${card} ${cardLift} flex cursor-pointer flex-col overflow-hidden`}
     >
       <button
         type="button"
@@ -22,10 +22,10 @@ export default function ProjectCard({ project, onOpen }) {
         }}
         className="text-left"
       >
-        <div className="h-40 sm:h-48 overflow-hidden border-b border-line bg-page">
+        <div className="aspect-[16/10] overflow-hidden bg-band">
           {imgError ? (
             <div data-testid="thumb-fallback" className="flex h-full items-center justify-center">
-              <div className="h-14 w-14 rounded-2xl border-2 border-line" />
+              <div className="h-14 w-14 rounded-2xl border-2 border-line bg-white" />
             </div>
           ) : (
             <img
@@ -39,13 +39,13 @@ export default function ProjectCard({ project, onOpen }) {
           )}
         </div>
         <div className="px-5 pt-4">
-          <h2 className="mb-2 text-base font-semibold text-ink">{project.title}</h2>
-          <p className="line-clamp-2 text-sm text-muted">{project.description}</p>
+          <h3 className="mb-1.5 text-[17.5px] font-bold text-ink">{project.title}</h3>
+          <p className="line-clamp-2 text-[14.5px] text-body">{project.description}</p>
         </div>
       </button>
       <div className="mt-auto flex flex-wrap items-center gap-1.5 px-5 pb-5 pt-4">
         {project.tags.map((tag) => (
-          <span key={tag} className="rounded bg-page px-2 py-0.5 text-xs text-body">
+          <span key={tag} className="text-xs font-bold uppercase tracking-[0.06em] text-accent">
             {tag}
           </span>
         ))}
@@ -55,12 +55,12 @@ export default function ProjectCard({ project, onOpen }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="ml-auto shrink-0 rounded-lg bg-accent px-3 py-1 text-xs font-semibold text-white hover:bg-chip-ink"
+            className="ml-auto shrink-0 rounded-btn bg-accent px-3 py-1.5 text-xs font-bold text-white hover:bg-accentDark"
           >
             View Project ↗
           </a>
         ) : (
-          <span className="ml-auto shrink-0 rounded-lg bg-page px-3 py-1 text-xs font-semibold text-muted">Coming Soon</span>
+          <span className="ml-auto shrink-0 rounded-btn bg-band px-3 py-1.5 text-xs font-bold text-muted">Coming Soon</span>
         )}
       </div>
     </article>
