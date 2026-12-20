@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useLocation, useNavigationType } from 'react-router'
 import App from '../App'
@@ -42,6 +42,15 @@ describe('one page', () => {
       expect(document.getElementById(id), id).not.toBeNull()
     }
     expect(scrolls).toEqual([{ id: 'skills', opts: { behavior: 'auto', block: 'start' } }])
+  })
+  test('waits for the web font before landing, so the font cannot push the section down', async () => {
+    let release
+    Object.defineProperty(document, 'fonts', { value: { ready: new Promise((r) => { release = r }) }, configurable: true })
+    renderAt('/skills')
+    expect(scrolls).toEqual([])
+    release()
+    await waitFor(() => expect(scrolls.map((s) => s.id)).toEqual(['skills']))
+    delete document.fonts
   })
   test('stays at the top for the home address', () => {
     renderAt('/')

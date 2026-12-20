@@ -9,5 +9,3 @@ export const buttonPrimary =
   'inline-flex items-center gap-2 rounded-btn bg-accent px-5 py-3 text-sm font-bold text-white shadow-btn hover:bg-accentDark motion-safe:transition motion-safe:hover:-translate-y-0.5'
 export const buttonSecondary =
   'inline-flex items-center gap-2 rounded-btn border border-line bg-white px-5 py-3 text-sm font-bold text-ink hover:border-accent hover:text-accent'
-// Kept for the v1 page components until Tasks 4 to 7 replace them.
-export const panel = 'rounded-card bg-white shadow-card'

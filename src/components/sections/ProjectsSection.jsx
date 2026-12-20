@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import SectionHeader from '../layout/SectionHeader'
 import ProjectCard from './projects/ProjectCard'
@@ -16,16 +16,15 @@ export default function ProjectsSection({ route }) {
   // The tab comes from the address on load and from tab clicks. Leaving the
   // section (for example to /skills) keeps it.
   const [tab, setTab] = useState(inProjects(route) ? (route.category ?? null) : null)
-  useEffect(() => {
+  const [seenPath, setSeenPath] = useState(route.path)
+  if (route.path !== seenPath) {
+    setSeenPath(route.path)
     if (route.kind === 'projects') setTab(route.category ?? null)
-  }, [route.kind, route.category, route.path])
+  }
 
   const shown = tab ? projects.filter((p) => p.category === tab) : projects
   const copy = sectionCopy.projects
-  const close = useCallback(
-    () => navigate(tabPath(tab), { replace: true, preventScrollReset: true }),
-    [navigate, tab],
-  )
+  const close = () => navigate(tabPath(tab), { replace: true, preventScrollReset: true })
 
   return (
     <section id="projects" className="bg-band py-20 sm:py-24">
