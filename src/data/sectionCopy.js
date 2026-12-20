@@ -10,6 +10,5 @@ export const sectionCopy = {
     title: 'Verified credentials',
     intro: 'Every certification links to its credential page.',
   },
-  education: { title: 'Education' },
-  contact: { title: 'Get in touch' },
+  education: { kicker: 'Education', title: 'Where I studied' },
 }

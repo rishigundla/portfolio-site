@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import ExperienceSection from './ExperienceSection'
 import { profile } from '../../data/profile'
+import { experience } from '../../data/experience'
 
 afterEach(cleanup)
 
@@ -17,6 +18,13 @@ describe('ExperienceSection', () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 2, name: 'Where I have worked' })).toBeInTheDocument()
     expect(screen.getByText(profile.summary[2])).toBeInTheDocument()
+  })
+  test('every job shows its skills row', () => {
+    renderPage()
+    for (const job of experience) {
+      const list = within(panelFor(job.company)).getByRole('list', { name: `${job.company} skills` })
+      expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual(job.skills)
+    }
   })
   test('lists companies newest first', () => {
     renderPage()
@@ -32,9 +40,10 @@ describe('ExperienceSection', () => {
   test('shows two phData bullets and expands in place', async () => {
     renderPage()
     const phdata = panelFor('phData')
-    expect(within(phdata).getAllByRole('listitem')).toHaveLength(2)
+    const bullets = () => within(phdata).getAllByRole('listitem').filter((li) => li.closest('ul[data-bullets]'))
+    expect(bullets()).toHaveLength(2)
     await userEvent.click(within(phdata).getByRole('button', { name: 'Show all 4 points' }))
-    expect(within(phdata).getAllByRole('listitem')).toHaveLength(4)
+    expect(bullets()).toHaveLength(4)
     expect(within(phdata).getByRole('button', { name: 'Show fewer' })).toHaveAttribute('aria-expanded', 'true')
   })
   test('shows ScatterPie as one panel with two roles', () => {

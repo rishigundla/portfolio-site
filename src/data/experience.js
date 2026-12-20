@@ -1,4 +1,5 @@
 // Bullets and dates word for word from profiles/naukri.md (approved by Rishi, 2026-12-20).
+// Skills per job confirmed by Rishi in the v3 review.
 export const experience = [
   {
     company: 'Nutanix',
@@ -39,6 +40,7 @@ export const experience = [
         ],
       },
     ],
+    skills: ['Tableau', 'Tableau Prep', 'Power BI', 'DAX', 'Power Query', 'SQL'],
   },
   {
     company: 'ScatterPie Analytics',
@@ -64,6 +66,7 @@ export const experience = [
         ],
       },
     ],
+    skills: ['Tableau', 'Tableau Prep', 'Alteryx', 'SQL'],
   },
   {
     company: 'Media.net',
@@ -80,5 +83,6 @@ export const experience = [
         ],
       },
     ],
+    skills: ['SQL', 'A/B Testing', 'KPI Reporting', 'Ad Monetization'],
   },
 ]

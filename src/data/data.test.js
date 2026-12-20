@@ -10,13 +10,14 @@ import { sectionCopy } from './sectionCopy'
 
 function allProse() {
   const out = [profile.lead, ...profile.summary, profile.role, profile.heroLead]
+  out.push(profile.headline.lead, profile.headline.accent)
   for (const b of profile.badges) out.push(b.title, b.sub)
   for (const f of profile.facts) out.push(f.label, f.value)
   for (const s of Object.values(sectionCopy)) out.push(...Object.values(s))
   for (const job of experience) for (const role of job.roles) out.push(role.title, ...role.bullets)
   for (const c of skills.core) out.push(c.use)
   for (const p of projects) out.push(p.title, p.description, p.problem, p.approach, p.impact)
-  for (const c of certifications) out.push(c.title)
+  for (const c of certifications) out.push(c.title, c.issuerLabel, c.shortName)
   for (const e of education) out.push(e.degree, e.field, e.period, e.fullName)
   return out.filter(Boolean)
 }
@@ -49,10 +50,47 @@ describe('content data', () => {
       'AI & Productivity',
     ])
   })
-  test('hero has two badges and four facts', () => {
-    expect(profile.badges).toHaveLength(2)
-    expect(profile.facts).toHaveLength(4)
-    expect(sectionCopy.experience.title).toBeTruthy()
+  test('hero copy matches the approved picks', () => {
+    expect(profile.headline.lead + profile.headline.accent).toBe(
+      'Data Engineering and Analytics, built end to end from raw data to trusted insights',
+    )
+    expect(profile.lead).toBe(profile.headline.lead + profile.headline.accent)
+    expect(profile.badges.map((b) => b.title)).toEqual([
+      'Tableau Viz of the Day',
+      'Tableau Certified',
+      'Power BI Certified',
+      '2x Databricks Certified',
+    ])
+    expect(profile.badges[3].sub).toBe('Data Engineer & Data Analyst')
+    expect(profile.facts.map((f) => [f.label, f.value])).toEqual([
+      ['Current role', 'Senior BI Engineer'],
+      ['Experience', '6+ years'],
+      ['Engineering stack', 'Databricks & SQL & PySpark'],
+      ['BI stack', 'Power BI & Tableau'],
+    ])
+    expect(profile.socials.map((s) => s.label)).toEqual(['Email', 'LinkedIn', 'GitHub', 'Tableau Public'])
+    expect(profile.socials[0].href).toBe('mailto:gundlarishikesh@gmail.com')
+    expect(sectionCopy.education).toEqual({ kicker: 'Education', title: 'Where I studied' })
+    expect(sectionCopy.contact).toBeUndefined()
+  })
+  test('every certification splits into a label and a short name that rebuild the title', () => {
+    for (const c of certifications) {
+      expect(c.title.endsWith(c.shortName), c.title).toBe(true)
+      expect(['databricks', 'tableau', 'power-bi', 'azure']).toContain(c.brand)
+    }
+    expect(certifications.filter((c) => c.featured).map((c) => c.shortName)).toEqual([
+      'Data Engineer Associate',
+      'Data Analyst Associate',
+    ])
+    expect(certifications[0].badgeImage).toBe('/logos/databricks.svg')
+  })
+  test('every job lists its skills', () => {
+    expect(experience.map((j) => j.skills)).toEqual([
+      ['Databricks', 'PySpark', 'SQL', 'Unity Catalog', 'Power BI', 'Tableau', 'Genie Agents'],
+      ['Tableau', 'Tableau Prep', 'Power BI', 'DAX', 'Power Query', 'SQL'],
+      ['Tableau', 'Tableau Prep', 'Alteryx', 'SQL'],
+      ['SQL', 'A/B Testing', 'KPI Reporting', 'Ad Monetization'],
+    ])
   })
   test('degree matches the certificate and email matches the resume', () => {
     expect(education[1].field).toBe('Electronics and Telecommunication Engineering')

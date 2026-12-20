@@ -57,7 +57,7 @@ export default function ExperienceSection() {
                     ))}
                   </div>
                   {job.skills && (
-                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                    <ul aria-label={`${job.company} skills`} className="mt-4 flex flex-wrap gap-1.5">
                       {job.skills.map((s) => (
                         <li key={s} className={`${chip} px-3 py-1 text-xs font-semibold`}>{s}</li>
                       ))}
