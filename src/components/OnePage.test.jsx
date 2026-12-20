@@ -97,7 +97,7 @@ describe('top bar navigation', () => {
   })
   test('the Projects link returns to the chosen tab', async () => {
     renderAt('/projects')
-    await userEvent.click(screen.getByRole('tab', { name: 'SQL' }))
+    await userEvent.click(screen.getByRole('tab', { name: /^SQL/ }))
     await userEvent.click(topLink('Skills'))
     const projectsLink = screen.getByRole('navigation', { name: 'Main' }).querySelector('a[href="/projects/sql"]')
     expect(projectsLink).not.toBeNull()

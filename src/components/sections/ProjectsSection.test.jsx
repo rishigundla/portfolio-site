@@ -6,6 +6,7 @@ import App from '../../App'
 import ProjectCard from './projects/ProjectCard'
 import ProjectLinkButton from './projects/ProjectLinkButton'
 import { projects } from '../../data/projects'
+import { logoFor, thumbFor } from '../../site/logos'
 
 afterEach(() => {
   cleanup()
@@ -41,7 +42,7 @@ describe('ProjectsPage tabs', () => {
   })
   test('changes the address when a tab is clicked', async () => {
     renderAt('/projects')
-    await userEvent.click(screen.getByRole('tab', { name: 'SQL' }))
+    await userEvent.click(screen.getByRole('tab', { name: /^SQL/ }))
     expect(path()).toBe('/projects/sql')
   })
 })
@@ -142,7 +143,7 @@ describe('ProjectCard image that failed before hydration', () => {
 describe('ProjectsSection on the one page', () => {
   test('keeps the chosen tab after moving to another section', async () => {
     renderAt('/projects')
-    await userEvent.click(screen.getByRole('tab', { name: 'SQL' }))
+    await userEvent.click(screen.getByRole('tab', { name: /^SQL/ }))
     const skills = screen.getByRole('navigation', { name: 'Main' }).querySelector('a[href="/skills"]')
     await userEvent.click(skills)
     expect(path()).toBe('/skills')
@@ -185,3 +186,62 @@ describe('ProjectLinkButton', () => {
     expect(link.querySelector('img')).toHaveAttribute('alt', '')
   })
 })
+
+describe('v3 tabs and cards', () => {
+  test('every tab shows its project count from the data', () => {
+    renderAt('/projects')
+    const count = (cat) => projects.filter((p) => p.category === cat).length
+    expect(screen.getByRole('tab', { name: /All/ })).toHaveTextContent(`All${projects.length}`)
+    expect(screen.getByRole('tab', { name: /Databricks/ })).toHaveTextContent(`Databricks${count('databricks')}`)
+    expect(screen.getByRole('tab', { name: /^SQL/ })).toHaveTextContent(`SQL${count('sql')}`)
+    expect(screen.getByRole('tab', { name: /Power BI/ })).toHaveTextContent(`Power BI${count('power-bi')}`)
+    expect(screen.getByRole('tab', { name: /Tableau/ })).toHaveTextContent(`Tableau${count('tableau')}`)
+  })
+  test('tabs stay on one line and scroll sideways on small screens', () => {
+    renderAt('/projects')
+    const row = screen.getByRole('tablist')
+    expect(row).toHaveClass('overflow-x-auto')
+    for (const t of screen.getAllByRole('tab')) expect(t).toHaveClass('whitespace-nowrap')
+  })
+  test('the active tab has the accent underline', () => {
+    renderAt('/projects/sql')
+    expect(screen.getByRole('tab', { name: /^SQL/ })).toHaveClass('border-accent')
+    expect(screen.getByRole('tab', { name: /All/ })).toHaveClass('border-transparent')
+  })
+  test('cards use the small committed thumbnail', () => {
+    renderAt('/projects/databricks')
+    expect(within(cards()[0]).getByRole('img')).toHaveAttribute('src', thumbFor(project))
+  })
+  test('tags sit right under the title, before the description', () => {
+    renderAt('/projects/databricks')
+    const card = cards()[0]
+    const title = within(card).getByRole('heading', { level: 3 })
+    const tags = within(card).getByRole('list', { name: 'Tools' })
+    const desc = within(card).getByText(project.description)
+    expect(title.compareDocumentPosition(tags) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(tags.compareDocumentPosition(desc) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const items = within(tags).getAllByRole('listitem')
+    expect(items.map((li) => li.textContent)).toEqual(project.tags)
+    for (const li of items) expect(li.querySelector('img')).toHaveAttribute('alt', '')
+    expect(li0src(items)).toBe(logoFor(project.tags[0]))
+  })
+  test('the SQL tag uses the database symbol', () => {
+    renderAt('/projects/sql')
+    const tags = within(cards()[0]).getByRole('list', { name: 'Tools' })
+    const sql = within(tags).getByText('SQL').closest('li')
+    expect(sql.querySelector('svg')).not.toBeNull()
+    expect(sql.querySelector('img')).toBeNull()
+  })
+  test('hovering or focusing a card shows the grey tint with View details', () => {
+    renderAt('/projects/databricks')
+    const card = cards()[0]
+    expect(card).toHaveClass('group')
+    const overlay = within(card).getByTestId('thumb-overlay')
+    expect(overlay).toHaveTextContent('View details')
+    expect(overlay).toHaveClass('opacity-0', 'group-hover:opacity-100', 'group-focus-within:opacity-100')
+  })
+})
+
+function li0src(items) {
+  return items[0].querySelector('img').getAttribute('src')
+}

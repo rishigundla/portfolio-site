@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import SectionHeader from '../layout/SectionHeader'
 import ProjectCard from './projects/ProjectCard'
 import ProjectModal from './projects/ProjectModal'
+import ToolLogo from '../ToolLogo'
 import { projects } from '../../data/projects'
 import { sectionCopy } from '../../data/sectionCopy'
 import { CATEGORIES, getRoute } from '../../site/routes'
@@ -31,9 +32,15 @@ export default function ProjectsSection({ route }) {
     <section id="projects" className="bg-band py-20 sm:py-24">
       <div className={container}>
         <SectionHeader kicker={copy.kicker} title={copy.title} intro={getRoute(tabPath(tab)).intro} />
-        <div role="tablist" aria-label="Project categories" className="-mt-3 mb-7 flex flex-wrap gap-2" data-reveal>
+        <div
+          role="tablist"
+          aria-label="Project categories"
+          className="-mt-3 mb-7 flex gap-6 overflow-x-auto border-b border-line sm:gap-7"
+          data-reveal
+        >
           {TABS.map((t) => {
             const active = t.key === tab
+            const count = t.key ? projects.filter((p) => p.category === t.key).length : projects.length
             return (
               <Link
                 key={t.label}
@@ -43,11 +50,19 @@ export default function ProjectsSection({ route }) {
                 replace
                 preventScrollReset
                 onClick={() => setTab(t.key)}
-                className={`rounded-[10px] border px-4 py-2 text-sm font-semibold ${
-                  active ? 'border-ink bg-ink text-white' : 'border-line bg-white text-body hover:border-accent hover:text-accent'
+                className={`-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-[2.5px] px-0.5 pb-3 text-[14.5px] font-semibold ${
+                  active ? 'border-accent text-ink' : 'border-transparent text-body hover:text-ink'
                 }`}
               >
-                {active ? `${t.label} · ${shown.length}` : t.label}
+                {t.key && <ToolLogo name={t.label} className="h-[18px] w-[18px]" />}
+                {t.label}
+                <span
+                  className={`rounded-full px-2 py-px text-[11.5px] font-bold ${
+                    active ? 'bg-tint text-accent' : 'bg-[#f1f4f8] text-body'
+                  }`}
+                >
+                  {count}
+                </span>
               </Link>
             )
           })}
