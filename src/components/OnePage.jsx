@@ -5,7 +5,7 @@ import { sectionFor } from '../site/sections'
 import { scrollToSection } from '../site/scroll'
 import { useReveal } from '../site/useReveal'
 import Hero from './sections/Hero'
-import ExperiencePage from './pages/ExperiencePage'
+import ExperienceSection from './sections/ExperienceSection'
 import ProjectsPage from './pages/ProjectsPage'
 import SkillsPage from './pages/SkillsPage'
 import CertificationsPage from './pages/CertificationsPage'
@@ -29,7 +29,7 @@ export default function OnePage({ route }) {
   return (
     <>
       <Hero />
-      <section id="experience" className={`${wrap} py-16`}><ExperiencePage route={getRoute('/experience')} /></section>
+      <ExperienceSection />
       <section id="projects" className={`${wrap} py-16`}><ProjectsPage route={projectsRoute} /></section>
       <section id="skills" className={`${wrap} py-16`}><SkillsPage route={getRoute('/skills')} /></section>
       <section id="certifications" className={`${wrap} py-16`}><CertificationsPage route={getRoute('/certifications')} /></section>

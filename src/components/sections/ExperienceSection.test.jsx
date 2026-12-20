@@ -2,20 +2,25 @@ import { afterEach, describe, expect, test } from 'vitest'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import ExperiencePage from './ExperiencePage'
-import { getRoute } from '../../site/routes'
+import ExperienceSection from './ExperienceSection'
+import { profile } from '../../data/profile'
 
 afterEach(cleanup)
 
 function renderPage() {
-  render(<MemoryRouter><ExperiencePage route={getRoute('/experience')} /></MemoryRouter>)
+  render(<MemoryRouter><ExperienceSection /></MemoryRouter>)
 }
 const panelFor = (company) => screen.getByRole('article', { name: company })
 
-describe('ExperiencePage', () => {
+describe('ExperienceSection', () => {
+  test('shows the heading and the core strength line', () => {
+    renderPage()
+    expect(screen.getByRole('heading', { level: 2, name: 'Where I have worked' })).toBeInTheDocument()
+    expect(screen.getByText(profile.summary[2])).toBeInTheDocument()
+  })
   test('lists companies newest first', () => {
     renderPage()
-    const names = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    const names = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
     expect(names).toEqual(['Nutanix', 'phData', 'ScatterPie Analytics', 'Media.net'])
   })
   test('shows all 11 Nutanix bullets without a Show all control', () => {
