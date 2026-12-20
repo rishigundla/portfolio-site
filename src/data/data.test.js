@@ -6,9 +6,13 @@ import { skills } from './skills'
 import { projects } from './projects'
 import { certifications } from './certifications'
 import { education } from './education'
+import { sectionCopy } from './sectionCopy'
 
 function allProse() {
-  const out = [profile.lead, ...profile.summary, profile.role]
+  const out = [profile.lead, ...profile.summary, profile.role, profile.heroLead]
+  for (const b of profile.badges) out.push(b.title, b.sub)
+  for (const f of profile.facts) out.push(f.label, f.value)
+  for (const s of Object.values(sectionCopy)) out.push(...Object.values(s))
   for (const job of experience) for (const role of job.roles) out.push(role.title, ...role.bullets)
   for (const c of skills.core) out.push(c.use)
   for (const p of projects) out.push(p.title, p.description, p.problem, p.approach, p.impact)
@@ -44,6 +48,11 @@ describe('content data', () => {
       'BI & Visualization',
       'AI & Productivity',
     ])
+  })
+  test('hero has two badges and four facts', () => {
+    expect(profile.badges).toHaveLength(2)
+    expect(profile.facts).toHaveLength(4)
+    expect(sectionCopy.experience.title).toBeTruthy()
   })
   test('degree matches the certificate and email matches the resume', () => {
     expect(education[1].field).toBe('Electronics and Telecommunication Engineering')
