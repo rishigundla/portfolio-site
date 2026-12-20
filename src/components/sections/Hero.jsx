@@ -7,13 +7,15 @@ import { card, container, iconLink, pillPrimary, pillSoft } from '../ui'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
-// Photo badge spots from 640 px up: top left, right upper, right lower, bottom left.
-// Below 640 px the badges sit in a 2 by 2 grid under the photo.
+// Photo badge spots from 1280 px up. The badges hang outside the photo edges
+// and sit in its corners and on the shoulders, away from the face: top left,
+// right upper, right lower, bottom left. Below 1280 px they sit in a 2 by 2
+// grid under the photo.
 const BADGE_SPOT = [
-  'sm:-left-7 sm:top-5',
-  'sm:-right-5 sm:top-[22%]',
-  'sm:-right-5 sm:top-[58%]',
-  'sm:-left-7 sm:bottom-7',
+  'xl:-left-14 xl:-top-4',
+  'xl:-right-14 xl:top-[13%]',
+  'xl:-right-14 xl:bottom-[20%]',
+  'xl:-left-14 xl:-bottom-4',
 ]
 
 export default function Hero() {
@@ -49,8 +51,8 @@ export default function Hero() {
               <DownloadIcon />
               Download resume
             </a>
-            <span className="mx-1.5 hidden h-8 w-px bg-line sm:block" aria-hidden="true" />
-            <ul className="flex basis-full gap-2.5 sm:basis-auto" aria-label="Profiles">
+            <span className="mx-1.5 hidden h-8 w-px bg-line xl:block" aria-hidden="true" />
+            <ul className="flex basis-full gap-2.5 xl:basis-auto" aria-label="Profiles">
               {profile.socials.map((s) => (
                 <li key={s.label}>
                   <a
@@ -68,30 +70,32 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative" data-reveal>
-          <img
-            src={profile.photo}
-            alt={profile.name}
-            width="520"
-            height="546"
-            className="aspect-[1/1.05] w-full rounded-[32px] object-cover shadow-photo"
-          />
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-0 sm:block">
-            {profile.badges.map((b, i) => (
-              <div
-                key={b.title}
-                data-badge
-                className={`flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-3 text-[13px] leading-snug text-body shadow-float sm:absolute sm:whitespace-nowrap ${BADGE_SPOT[i]}`}
-              >
-                <span className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-band">
-                  <img src={b.logo} alt="" width="18" height="18" className="h-[18px] w-[18px]" />
-                </span>
-                <span>
-                  <b className="block text-[14.5px] text-ink">{b.title}</b>
-                  {b.sub}
-                </span>
-              </div>
-            ))}
+        <div className="relative xl:px-10" data-reveal>
+          <div className="relative">
+            <img
+              src={profile.photo}
+              alt={profile.name}
+              width="520"
+              height="546"
+              className="aspect-[1/1.05] w-full rounded-[32px] object-cover shadow-photo"
+            />
+            <div className="mt-4 grid grid-cols-2 gap-3 xl:mt-0 xl:block">
+              {profile.badges.map((b, i) => (
+                <div
+                  key={b.title}
+                  data-badge
+                  className={`flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-3 text-[13px] leading-snug text-body shadow-float xl:absolute xl:whitespace-nowrap ${BADGE_SPOT[i]}`}
+                >
+                  <span className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-band">
+                    <img src={b.logo} alt="" width="18" height="18" className="h-[18px] w-[18px]" />
+                  </span>
+                  <span>
+                    <b className="block text-[14.5px] text-ink">{b.title}</b>
+                    {b.sub}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
