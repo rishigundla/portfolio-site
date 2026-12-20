@@ -6,20 +6,20 @@ import ProjectModal from './projects/ProjectModal'
 import { projects } from '../../data/projects'
 import { sectionCopy } from '../../data/sectionCopy'
 import { CATEGORIES, getRoute } from '../../site/routes'
+import { tabPath, useProjectTab } from '../../site/projectTabState'
 
 const TABS = [{ key: null, label: 'All' }, ...CATEGORIES]
-const tabPath = (key) => (key ? `/projects/${key}` : '/projects')
-const inProjects = (route) => route.kind === 'projects' || route.kind === 'project'
 
 export default function ProjectsSection({ route }) {
   const navigate = useNavigate()
-  // The tab comes from the address on load and from tab clicks. Leaving the
-  // section (for example to /skills) keeps it.
-  const [tab, setTab] = useState(inProjects(route) ? (route.category ?? null) : null)
+  // The tab comes from the address on load and from tab clicks, and is shared
+  // with the top bar. Leaving the section keeps it, and a bare /projects
+  // address (the top bar link) never resets it.
+  const [tab, setTab] = useProjectTab()
   const [seenPath, setSeenPath] = useState(route.path)
   if (route.path !== seenPath) {
     setSeenPath(route.path)
-    if (route.kind === 'projects') setTab(route.category ?? null)
+    if (route.kind === 'projects' && route.category && route.category !== tab) setTab(route.category)
   }
 
   const shown = tab ? projects.filter((p) => p.category === tab) : projects

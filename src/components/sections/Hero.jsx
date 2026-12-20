@@ -1,17 +1,19 @@
 import { Link, useNavigate } from 'react-router'
 import { profile } from '../../data/profile'
 import { scrollToSection } from '../../site/scroll'
+import { tabPath, useProjectTab } from '../../site/projectTabState'
 import { buttonPrimary, buttonSecondary, card } from '../ui'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function Hero() {
   const navigate = useNavigate()
+  const [tab] = useProjectTab()
 
   function viewProjects(e) {
     if (scrollToSection('projects', true)) {
       e.preventDefault()
-      navigate('/projects', { replace: true, preventScrollReset: true })
+      navigate(tabPath(tab), { replace: true, preventScrollReset: true })
     }
   }
 
@@ -28,7 +30,7 @@ export default function Hero() {
           </h1>
           <p className="mb-8 max-w-[580px] text-[18.5px] leading-relaxed text-body">{profile.heroLead}</p>
           <div className="flex flex-wrap gap-2.5">
-            <Link to="/projects" onClick={viewProjects} className={buttonPrimary}>View projects →</Link>
+            <Link to={tabPath(tab)} onClick={viewProjects} className={buttonPrimary}>View projects →</Link>
             <a href={profile.resume} className={buttonPrimary} {...external}>Download resume</a>
             <a href={`mailto:${profile.email}`} className={buttonSecondary}>Email me</a>
             <a href={profile.linkedin} className={buttonSecondary} {...external}>LinkedIn</a>
