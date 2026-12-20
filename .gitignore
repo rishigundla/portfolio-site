@@ -25,3 +25,6 @@ dist-ssr
 
 .vercel
 dist-ssr
+
+# Downloaded originals for scripts/make-thumbs.ps1
+scripts/thumb-sources/
