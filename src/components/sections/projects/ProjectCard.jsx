@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { card, cardLift } from '../../ui'
+import ProjectLinkButton from './ProjectLinkButton'
 
 export default function ProjectCard({ project, onOpen }) {
   const [imgError, setImgError] = useState(false)
@@ -49,19 +50,7 @@ export default function ProjectCard({ project, onOpen }) {
             {tag}
           </span>
         ))}
-        {project.projectLink ? (
-          <a
-            href={project.projectLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="ml-auto shrink-0 rounded-btn bg-accent px-3 py-1.5 text-xs font-bold text-white hover:bg-accentDark"
-          >
-            View Project ↗
-          </a>
-        ) : (
-          <span className="ml-auto shrink-0 rounded-btn bg-band px-3 py-1.5 text-xs font-bold text-muted">Coming Soon</span>
-        )}
+        <ProjectLinkButton url={project.projectLink} className="ml-auto w-auto px-3" />
       </div>
     </article>
   )

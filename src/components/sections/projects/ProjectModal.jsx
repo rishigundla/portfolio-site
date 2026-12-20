@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { card } from '../../ui'
+import ProjectLinkButton from './ProjectLinkButton'
 
 export default function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null)
@@ -73,16 +74,7 @@ export default function ProjectModal({ project, onClose }) {
           )}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-6">
-          {project.projectLink && (
-            <a
-              href={project.projectLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-btn bg-accent px-5 py-2.5 text-sm font-bold text-white hover:bg-accentDark"
-            >
-              View Project ↗
-            </a>
-          )}
+          {project.projectLink && <ProjectLinkButton url={project.projectLink} className="w-auto px-5" />}
           {project.tags.map((tag) => (
             <span key={tag} className="rounded-full border border-line px-3 py-1 text-xs text-body">
               {tag}

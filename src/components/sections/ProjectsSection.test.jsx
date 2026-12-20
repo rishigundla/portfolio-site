@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useLocation } from 'react-router'
 import App from '../../App'
 import ProjectCard from './projects/ProjectCard'
+import ProjectLinkButton from './projects/ProjectLinkButton'
 import { projects } from '../../data/projects'
 
 afterEach(() => {
@@ -75,10 +76,10 @@ describe('ProjectsPage popup', () => {
     await userEvent.click(screen.getByTestId('modal-backdrop'))
     expect(path()).toBe('/projects/databricks')
   })
-  test('View Project opens the project link without opening the popup', async () => {
+  test('the GitHub button opens the project link without opening the popup', async () => {
     renderAt('/projects/databricks')
     const card = cards()[0]
-    const link = within(card).getByRole('link', { name: /View Project/ })
+    const link = within(card).getByRole('link', { name: 'GitHub ↗' })
     expect(link).toHaveAttribute('href', project.projectLink)
     await userEvent.click(link)
     expect(path()).toBe('/projects/databricks')
@@ -120,7 +121,7 @@ describe('ProjectModal focus', () => {
     renderAt(popupPath)
     const dialog = screen.getByRole('dialog')
     const close = within(dialog).getByRole('button', { name: 'Close' })
-    const last = within(dialog).getByRole('link', { name: /View Project/ })
+    const last = within(dialog).getByRole('link', { name: 'GitHub ↗' })
     last.focus()
     await userEvent.tab()
     expect(close).toHaveFocus()
@@ -151,5 +152,36 @@ describe('ProjectsSection on the one page', () => {
     renderAt('/projects/sql')
     expect(screen.getByRole('heading', { level: 2, name: 'Things I have built' })).toBeInTheDocument()
     expect(screen.getByText(/Real world SQL analysis projects with exploratory data analysis/)).toBeInTheDocument()
+  })
+})
+
+describe('ProjectLinkButton', () => {
+  const powerBi = projects.find((p) => p.category === 'power-bi')
+  test('the popup button names its destination like the card', () => {
+    renderAt(popupPath)
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).getByRole('link', { name: 'GitHub ↗' })).toHaveAttribute('href', project.projectLink)
+    expect(within(dialog).queryByText(/View Project/)).toBeNull()
+  })
+  test('dashboards open as Live dashboard', () => {
+    renderAt(`/projects/power-bi/${powerBi.slug}`)
+    expect(within(screen.getByRole('dialog')).getByRole('link', { name: 'Live dashboard ↗' })).toHaveAttribute('href', powerBi.projectLink)
+  })
+  test('shows Coming soon without a link', () => {
+    render(<ProjectLinkButton />)
+    expect(screen.queryByRole('link')).toBeNull()
+    expect(screen.getByText('Coming soon')).toBeInTheDocument()
+  })
+  test('other hosts open as View project with an icon that follows the text color', () => {
+    render(<ProjectLinkButton url="https://example.com/x" />)
+    const link = screen.getByRole('link', { name: 'View project ↗' })
+    expect(link.querySelector('svg')).not.toBeNull()
+  })
+  test('the hover stays light so the icon and text stay readable', () => {
+    render(<ProjectLinkButton url={project.projectLink} />)
+    const link = screen.getByRole('link', { name: 'GitHub ↗' })
+    expect(link).toHaveClass('hover:bg-tint', 'hover:border-accent', 'hover:text-accentDark')
+    expect(link.className).not.toMatch(/hover:bg-(ink|accent)\b/)
+    expect(link.querySelector('img')).toHaveAttribute('alt', '')
   })
 })
