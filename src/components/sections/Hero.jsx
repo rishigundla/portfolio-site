@@ -9,13 +9,13 @@ const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 // Photo badge spots from 1280 px up. The badges hang outside the photo edges
 // and sit in its corners and on the shoulders, away from the face (the two
-// Tableau badges hang furthest out, as Rishi asked): top left,
+// Tableau badges and the Power BI badge hang furthest out, as Rishi asked): top left,
 // right upper, right lower, bottom left. Below 1280 px they sit in a 2 by 2
 // grid under the photo.
 const BADGE_SPOT = [
   'xl:-left-[88px] xl:-top-4',
   'xl:-right-[72px] xl:top-[13%] 2xl:-right-24',
-  'xl:-right-14 xl:bottom-[20%]',
+  'xl:-right-[72px] xl:bottom-[20%] 2xl:-right-24',
   'xl:-left-14 xl:-bottom-4',
 ]
 
