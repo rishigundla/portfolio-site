@@ -73,11 +73,13 @@ Every job shows a skills row (same chip style as Nutanix today). Lists, confirme
       - any other host: external link icon and "View project ↗".
       - no link: a muted, non interactive "Coming soon".
 3. Link button hover: background `#f1f7f6`, border accent, text `#0e5a54`. The chart and external icons follow the text color. Official logos keep their own colors, which stay readable on the light hover background. The button never turns dark on hover (Rishi asked that the icon and text look correct on hover).
-4. Card hover (as on the original site): a grey tint `rgba(14,23,38,.55)` over the thumbnail with a white pill "View details" and an eye icon in the center, the image scales to 1.03, and the card lifts 3 px. Clicking the card or thumbnail opens the popup, as today. Keyboard focus on the card shows the same tint.
-5. Sharp thumbnails:
+4. The project popup uses the same link button (same label rule, look and hover), so the popup never contradicts its card.
+5. Card hover (as on the original site): a grey tint `rgba(14,23,38,.55)` over the thumbnail with a white pill "View details" and an eye icon in the center, the image scales to 1.03, and the card lifts 3 px. Clicking the card or thumbnail opens the popup, as today. Keyboard focus on the card shows the same tint.
+6. Sharp thumbnails:
    1. Every card uses a local copy at `public/projects/thumbs/<slug>.jpg`, 800 px wide, made once with high quality resizing and committed. The popup keeps the original full size image.
-   2. The 12 GitHub hosted originals (about 7.4 MB together, one is 2.3 MB) get local thumbnail copies too, so the page no longer pulls full size diagrams from GitHub.
-   3. The site container widens from 1140 px to 1240 px for every section, so cards are about 375 px wide.
+   2. The copies are made by a committed script, `scripts/make-thumbs.ps1`, that uses the image tools built into Windows (.NET System.Drawing, high quality bicubic resizing). No new npm dependency. It reads each card's original (the local file in `public/projects/`, or a downloaded copy of a GitHub original kept in `scripts/thumb-sources/`, which is gitignored) and writes the JPEG. Rerunning it rebuilds every copy.
+   3. The 12 GitHub hosted originals (about 7.4 MB together, one is 2.3 MB) get local thumbnail copies too, so the page no longer pulls full size diagrams from GitHub.
+   4. The site container widens from 1140 px to 1240 px for every section, so cards are about 375 px wide.
 
 ### 3.5 Skills
 
@@ -141,6 +143,8 @@ The design choices inside each section were picked by Rishi from the options in 
 6. `/contact` redirects to the top of the page.
 7. Section bands: Hero tint, Experience white, Projects band, Skills white, Certifications band, Education white.
 8. Phone behaviour: tabs scroll sideways, badges in a 2 by 2 grid, chart rows stack.
+9. The popup's link button matches the card's (raised by the builder check).
+10. Thumbnails are made with the image tools built into Windows, so no new npm dependency (raised by the builder check).
 
 ## 8. Left to the builder
 
