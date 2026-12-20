@@ -16,8 +16,10 @@ Portfolio site of Rishikesh Gundla. React, Vite and Tailwind, with every page pr
 
 - Content: `src/data/` (profile, experience, skills, projects, certifications, education)
 - Addresses, page titles, descriptions and intros: `src/site/routes.js`
-- Pages: `src/components/pages/`, shared frame: `src/components/layout/`
-- Redirects (`/resume`, `/education`): `vercel.json`
+- Sections of the one page: `src/components/sections/`, shared frame: `src/components/layout/`
+- Redirects (`/resume` to the PDF, old `/contact` links to the home page): `vercel.json`
+- Official tool and profile logos: `public/logos/`, looked up through `src/site/logos.js`
+- Project card thumbnails: `public/projects/thumbs/`, 800 px wide copies. To rebuild them after changing a screenshot, put any GitHub hosted original in `scripts/thumb-sources/<slug>.png`, then run `node scripts/thumb-manifest.mjs` and `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-thumbs.ps1` (Windows)
 - Link preview image: `public/og.png`, made from `scripts/og.html`
 
 Vercel builds with `npm run build` and serves `dist`.

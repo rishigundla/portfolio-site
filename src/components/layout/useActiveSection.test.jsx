@@ -45,4 +45,12 @@ describe('useActiveSection', () => {
     setup({ experience: -6000, projects: -4000, skills: -1500, certifications: -200, education: 400 }, { atBottom: true })
     expect(screen.getByTestId('active')).toHaveTextContent('education')
   })
+  test('on phones, where the bar is taller, a section that landed under the bar is active', () => {
+    const style = document.createElement('style')
+    style.textContent = 'section { scroll-margin-top: 124px }'
+    document.head.appendChild(style)
+    setup({ experience: -900, projects: 124, skills: 900, certifications: 1700, education: 2400 })
+    expect(screen.getByTestId('active')).toHaveTextContent('projects')
+    style.remove()
+  })
 })

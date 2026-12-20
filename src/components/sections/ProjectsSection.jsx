@@ -35,7 +35,7 @@ export default function ProjectsSection({ route }) {
         <div
           role="tablist"
           aria-label="Project categories"
-          className="-mt-3 mb-7 flex gap-6 overflow-x-auto border-b border-line sm:gap-7"
+          className="-mt-3 mb-7 flex gap-6 overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none] sm:gap-7 [&::-webkit-scrollbar]:hidden"
           data-reveal
         >
           {TABS.map((t) => {

@@ -8,8 +8,6 @@ export const kicker = 'text-sm font-bold uppercase tracking-[0.08em] text-accent
 export const label = 'text-[13px] font-semibold text-muted'
 export const buttonPrimary =
   'inline-flex items-center gap-2 rounded-btn bg-accent px-5 py-3 text-sm font-bold text-white shadow-btn hover:bg-accentDark motion-safe:transition motion-safe:hover:-translate-y-0.5'
-export const buttonSecondary =
-  'inline-flex items-center gap-2 rounded-btn border border-line bg-white px-5 py-3 text-sm font-bold text-ink hover:border-accent hover:text-accent'
 export const pillPrimary =
   'inline-flex items-center gap-2 rounded-full bg-accent px-[18px] py-3 text-sm font-bold text-white shadow-btn hover:bg-accentDark motion-safe:transition motion-safe:hover:-translate-y-0.5'
 export const pillSoft =
