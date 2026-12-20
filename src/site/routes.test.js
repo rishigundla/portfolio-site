@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import fs from 'node:fs'
 import { allPaths, getRoute, headFor, redirectTarget } from './routes'
 import { projects } from '../data/projects'
 import { findCopyViolations } from './copyRules'
@@ -60,5 +61,17 @@ describe('redirectTarget', () => {
     expect(redirectTarget('/skills', '', '')).toBeNull()
     expect(redirectTarget('/', '', '')).toBeNull()
     expect(redirectTarget('/nope', '', '')).toBeNull()
+  })
+  test('swaps contact for education', () => {
+    expect(getRoute('/contact')).toBeNull()
+    expect(getRoute('/education')).toMatchObject({ kind: 'education', title: 'Education | Rishikesh Gundla' })
+    expect(getRoute('/certifications').title).toBe('Certifications | Rishikesh Gundla')
+    expect(allPaths()).toContain('/education')
+    expect(allPaths()).not.toContain('/contact')
+  })
+  test('Vercel sends old contact links home and no longer redirects education', () => {
+    const { redirects } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'))
+    expect(redirects).toContainEqual({ source: '/contact', destination: '/', permanent: false })
+    expect(redirects.find((r) => r.source === '/education')).toBeUndefined()
   })
 })

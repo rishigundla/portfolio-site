@@ -1,7 +1,5 @@
-import { HiAcademicCap } from 'react-icons/hi'
 import SectionHeader from '../layout/SectionHeader'
 import { certifications } from '../../data/certifications'
-import { education } from '../../data/education'
 import { sectionCopy } from '../../data/sectionCopy'
 import { card, cardLift } from '../ui'
 
@@ -38,28 +36,10 @@ export default function CertificationsSection() {
   return (
     <section id="certifications" className="bg-band py-20 sm:py-24">
       <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
-        <SectionHeader kicker={copy.kicker} title={copy.title} intro={copy.intro} path="/certifications" />
+        <SectionHeader kicker={copy.kicker} title={copy.title} intro={copy.intro} />
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
           {certifications.map((cert) => (
             <CertCard key={cert.title} cert={cert} />
-          ))}
-        </div>
-        <h3 id="education" className="mb-5 mt-14 text-2xl font-extrabold tracking-tight text-ink" data-reveal>
-          {sectionCopy.education.title}
-        </h3>
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-          {education.map((edu) => (
-            <div key={edu.institution} className="flex gap-4" data-reveal>
-              <div className="grid h-11 w-11 flex-none place-items-center rounded-xl bg-white text-accent shadow-card">
-                <HiAcademicCap size={22} />
-              </div>
-              <div>
-                <h4 className="font-bold text-ink">{edu.institution}</h4>
-                <p className="text-sm font-semibold text-accent">{edu.degree}</p>
-                <p className="text-sm text-body">{edu.field}</p>
-                <p className="mt-1 text-xs text-muted">{edu.period}</p>
-              </div>
-            </div>
           ))}
         </div>
       </div>

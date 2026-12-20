@@ -3,7 +3,6 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useLocation, useNavigationType } from 'react-router'
 import App from '../App'
-import SectionHeader from './layout/SectionHeader'
 import TopBar from './layout/TopBar'
 
 let scrolls
@@ -38,9 +37,11 @@ const topLink = (name) => screen.getByRole('navigation', { name: 'Main' }).query
 describe('one page', () => {
   test('renders every section and lands on the addressed one', () => {
     renderAt('/skills')
-    for (const id of ['experience', 'projects', 'skills', 'certifications', 'contact']) {
+    for (const id of ['experience', 'projects', 'skills', 'certifications', 'education']) {
       expect(document.getElementById(id), id).not.toBeNull()
     }
+    expect(document.getElementById('contact')).toBeNull()
+    expect(screen.queryAllByRole('button', { name: /Copy link/ })).toEqual([])
     expect(scrolls).toEqual([{ id: 'skills', opts: { behavior: 'instant', block: 'start' } }])
   })
   test('waits for the web font before landing, so the font cannot push the section down', async () => {
@@ -56,8 +57,12 @@ describe('one page', () => {
     renderAt('/')
     expect(scrolls).toEqual([])
   })
-  test('lands on the education anchor', () => {
+  test('lands on the education anchor from an old shared link', () => {
     renderAt('/certifications#education')
+    expect(scrolls.map((s) => s.id)).toEqual(['education'])
+  })
+  test('lands on the Education section from its own address', () => {
+    renderAt('/education')
     expect(scrolls.map((s) => s.id)).toEqual(['education'])
   })
 })
@@ -104,16 +109,5 @@ describe('top bar navigation', () => {
     render(<MemoryRouter><TopBar active="projects" /></MemoryRouter>)
     expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'location')
     expect(screen.getByRole('link', { name: 'Skills' })).not.toHaveAttribute('aria-current')
-  })
-})
-
-describe('section header', () => {
-  test('copies the section address', async () => {
-    const writeText = vi.fn().mockResolvedValue()
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
-    render(<MemoryRouter><SectionHeader id="skills" kicker="Skills" title="From the pipeline to the dashboard" path="/skills" /></MemoryRouter>)
-    expect(screen.getByRole('heading', { level: 2, name: 'From the pipeline to the dashboard' })).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Copy link' }))
-    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/skills`)
   })
 })

@@ -2,6 +2,6 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/resume", "destination": "/Rishikesh_Gundla_Resume.pdf", "permanent": false },
-    { "source": "/education", "destination": "/certifications#education", "permanent": false }
+    { "source": "/contact", "destination": "/", "permanent": false }
   ]
 }

@@ -19,7 +19,8 @@ describe('server render', () => {
     const { html } = render('/skills')
     expect(html).toContain('id="experience"')
     expect(html).toContain('id="skills"')
-    expect(html).toContain('id="contact"')
+    expect(html).toContain('id="education"')
+    expect(html).not.toContain('id="contact"')
   })
   test('returns 404 for a slug in the wrong category', () => {
     expect(render(`/projects/sql/${dbSlug}`).status).toBe(404)

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { useActiveSection } from './useActiveSection'
 
-const IDS = ['experience', 'projects', 'skills', 'certifications', 'contact']
+const IDS = ['experience', 'projects', 'skills', 'certifications', 'education']
 let tops
 
 function Probe() {
@@ -34,15 +34,15 @@ afterEach(() => {
 
 describe('useActiveSection', () => {
   test('picks the last section whose top has passed the bar', () => {
-    setup({ experience: -900, projects: 40, skills: 700, certifications: 1500, contact: 2200 })
+    setup({ experience: -900, projects: 40, skills: 700, certifications: 1500, education: 2200 })
     expect(screen.getByTestId('active')).toHaveTextContent('projects')
   })
   test('shows nothing above the first section', () => {
-    setup({ experience: 300, projects: 1200, skills: 2000, certifications: 2800, contact: 3600 })
+    setup({ experience: 300, projects: 1200, skills: 2000, certifications: 2800, education: 3600 })
     expect(screen.getByTestId('active')).toHaveTextContent('none')
   })
   test('picks Contact at the bottom of the page', () => {
-    setup({ experience: -6000, projects: -4000, skills: -1500, certifications: -200, contact: 400 }, { atBottom: true })
-    expect(screen.getByTestId('active')).toHaveTextContent('contact')
+    setup({ experience: -6000, projects: -4000, skills: -1500, certifications: -200, education: 400 }, { atBottom: true })
+    expect(screen.getByTestId('active')).toHaveTextContent('education')
   })
 })

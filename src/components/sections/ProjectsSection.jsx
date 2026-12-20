@@ -29,7 +29,7 @@ export default function ProjectsSection({ route }) {
   return (
     <section id="projects" className="bg-band py-20 sm:py-24">
       <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
-        <SectionHeader kicker={copy.kicker} title={copy.title} intro={getRoute(tabPath(tab)).intro} path={tabPath(tab)} />
+        <SectionHeader kicker={copy.kicker} title={copy.title} intro={getRoute(tabPath(tab)).intro} />
         <div role="tablist" aria-label="Project categories" className="-mt-3 mb-7 flex flex-wrap gap-2" data-reveal>
           {TABS.map((t) => {
             const active = t.key === tab

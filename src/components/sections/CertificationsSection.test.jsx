@@ -18,9 +18,4 @@ describe('CertificationsSection', () => {
     const links = screen.getAllByRole('link', { name: /Verify/ })
     expect(links.map((a) => a.getAttribute('href'))).toEqual(certifications.map((c) => c.verifyLink))
   })
-  test('has an addressable education section with the corrected degree', () => {
-    const { container } = render(<MemoryRouter><CertificationsSection /></MemoryRouter>)
-    expect(container.querySelector('#education')).not.toBeNull()
-    expect(screen.getByText('Electronics and Telecommunication Engineering')).toBeInTheDocument()
-  })
 })

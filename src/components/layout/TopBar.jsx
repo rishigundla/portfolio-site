@@ -48,14 +48,6 @@ export default function TopBar({ active = null }) {
             ))}
           </ul>
         </nav>
-        <a
-          href={profile.resume}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-btn bg-accent px-4 py-2 text-sm font-bold text-white shadow-btn hover:bg-accentDark"
-        >
-          Resume
-        </a>
       </div>
     </header>
   )

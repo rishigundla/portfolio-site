@@ -8,7 +8,7 @@ import ExperienceSection from './sections/ExperienceSection'
 import ProjectsSection from './sections/ProjectsSection'
 import SkillsSection from './sections/SkillsSection'
 import CertificationsSection from './sections/CertificationsSection'
-import ContactSection from './sections/ContactSection'
+import EducationSection from './sections/EducationSection'
 
 // The whole site on one page. The address picks the section to land on, the
 // project tab and the popup.
@@ -34,7 +34,7 @@ export default function OnePage({ route }) {
       <ProjectsSection route={route} />
       <SkillsSection />
       <CertificationsSection />
-      <ContactSection />
+      <EducationSection />
     </>
   )
 }

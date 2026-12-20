@@ -77,17 +77,15 @@ const PAGES = {
   },
   '/certifications': {
     kind: 'certifications',
-    title: `Certifications and Education | ${NAME}`,
-    description:
-      'Databricks, Microsoft and Tableau certifications with credential links, and a PG in Data Science from IIIT Bangalore.',
+    title: `Certifications | ${NAME}`,
+    description: 'Databricks, Microsoft and Tableau certifications, each linked to its credential page.',
     intro: 'Every certification links to its credential page.',
   },
-  '/contact': {
-    kind: 'contact',
-    title: `Contact | ${NAME}`,
+  '/education': {
+    kind: 'education',
+    title: `Education | ${NAME}`,
     description:
-      'Email, LinkedIn, GitHub and Tableau Public links for Rishikesh Gundla, plus the resume download.',
-    intro: 'Email is the fastest way to reach me.',
+      'Post Graduate Program in Data Science from IIIT Bangalore and a Bachelor of Engineering in Electronics and Telecommunication Engineering.',
   },
 }
 

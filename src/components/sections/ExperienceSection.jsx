@@ -39,7 +39,7 @@ export default function ExperienceSection() {
   return (
     <section id="experience" className="py-20 sm:py-24">
       <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
-        <SectionHeader kicker={copy.kicker} title={copy.title} intro={copy.intro} path="/experience" />
+        <SectionHeader kicker={copy.kicker} title={copy.title} intro={copy.intro} />
         <ol className="relative pl-9 before:absolute before:bottom-2 before:left-[9px] before:top-2 before:w-0.5 before:bg-line">
           {experience.map((job) => {
             const id = `job-${slugify(job.company)}`

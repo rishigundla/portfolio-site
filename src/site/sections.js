@@ -3,7 +3,7 @@ export const SECTIONS = [
   { id: 'projects', label: 'Projects', path: '/projects' },
   { id: 'skills', label: 'Skills', path: '/skills' },
   { id: 'certifications', label: 'Certifications', path: '/certifications' },
-  { id: 'contact', label: 'Contact', path: '/contact' },
+  { id: 'education', label: 'Education', path: '/education' },
 ]
 
 const BY_KIND = {
@@ -12,7 +12,7 @@ const BY_KIND = {
   project: 'projects',
   skills: 'skills',
   certifications: 'certifications',
-  contact: 'contact',
+  education: 'education',
 }
 
 export function sectionFor(route) {

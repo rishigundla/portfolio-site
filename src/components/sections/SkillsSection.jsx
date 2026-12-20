@@ -8,7 +8,7 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="py-20 sm:py-24">
       <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
-        <SectionHeader kicker={copy.kicker} title={copy.title} path="/skills" />
+        <SectionHeader kicker={copy.kicker} title={copy.title} />
         <div role="region" aria-labelledby="core-stack" className="mb-10">
           <p id="core-stack" className={`${label} mb-3 uppercase tracking-[0.07em]`}>Core stack</p>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
