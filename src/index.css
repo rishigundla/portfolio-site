@@ -4,6 +4,24 @@
 
 @layer base {
   body {
-    @apply bg-page text-ink font-sans antialiased;
+    @apply bg-white text-ink font-sans antialiased;
+  }
+}
+
+section[id],
+[id='education'] {
+  scroll-margin-top: 84px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  [data-reveal] {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .motion-ready [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
