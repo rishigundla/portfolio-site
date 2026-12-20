@@ -23,7 +23,7 @@ function renderAt(path) {
   )
 }
 const path = () => screen.getByTestId('path').textContent
-const cards = () => screen.getAllByRole('article')
+const cards = () => within(document.getElementById('projects') ?? document.body).getAllByRole('article')
 const project = projects.find((p) => p.category === 'databricks')
 const popupPath = `/projects/databricks/${project.slug}`
 

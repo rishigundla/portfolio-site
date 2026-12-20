@@ -15,6 +15,12 @@ describe('server render', () => {
       expect(out.html.length, path).toBeGreaterThan(0)
     }
   })
+  test('renders the whole page for a section address', () => {
+    const { html } = render('/skills')
+    expect(html).toContain('id="experience"')
+    expect(html).toContain('id="skills"')
+    expect(html).toContain('id="contact"')
+  })
   test('returns 404 for a slug in the wrong category', () => {
     expect(render(`/projects/sql/${dbSlug}`).status).toBe(404)
   })

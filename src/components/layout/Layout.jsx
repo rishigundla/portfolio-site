@@ -1,11 +1,13 @@
 import TopBar from './TopBar'
 import Footer from './Footer'
+import { useActiveSection } from './useActiveSection'
 
 export default function Layout({ children }) {
+  const active = useActiveSection()
   return (
-    <div className="min-h-screen flex flex-col bg-page">
-      <TopBar />
-      <main className="flex-1 mx-auto w-full max-w-6xl px-5 sm:px-8 py-8 sm:py-10">{children}</main>
+    <div className="flex min-h-screen flex-col bg-white">
+      <TopBar active={active} />
+      <main className="flex-1">{children}</main>
       <Footer />
     </div>
   )

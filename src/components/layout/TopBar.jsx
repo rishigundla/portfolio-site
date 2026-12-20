@@ -1,33 +1,38 @@
-import { Link, NavLink } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { profile } from '../../data/profile'
+import { SECTIONS } from '../../site/sections'
+import { scrollToSection } from '../../site/scroll'
 
-const LINKS = [
-  { to: '/experience', label: 'Experience' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/skills', label: 'Skills' },
-  { to: '/certifications', label: 'Certifications' },
-  { to: '/contact', label: 'Contact' },
-]
+export default function TopBar({ active = null }) {
+  const navigate = useNavigate()
 
-export default function TopBar() {
+  function go(e, section) {
+    // On the one page: scroll in place and replace the address. Elsewhere
+    // (the not found page) the link navigates normally.
+    if (scrollToSection(section.id, true)) {
+      e.preventDefault()
+      navigate(section.path, { replace: true, preventScrollReset: true })
+    }
+  }
+
   return (
-    <header className="bg-panel border-b border-line">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <Link to="/" className="font-semibold text-ink mr-auto">
+    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur">
+      <div className="mx-auto flex max-w-[1140px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 sm:px-8">
+        <Link to="/" className="mr-auto font-extrabold tracking-tight text-ink">
           {profile.name}
         </Link>
         <nav aria-label="Main" className="order-last w-full sm:order-none sm:w-auto">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            {LINKS.map((l) => (
-              <li key={l.to}>
-                <NavLink
-                  to={l.to}
-                  className={({ isActive }) =>
-                    isActive ? 'text-accent font-semibold' : 'text-body hover:text-accent'
-                  }
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 text-[14.5px] font-medium">
+            {SECTIONS.map((s) => (
+              <li key={s.id}>
+                <Link
+                  to={s.path}
+                  onClick={(e) => go(e, s)}
+                  aria-current={active === s.id ? 'location' : undefined}
+                  className={active === s.id ? 'text-accent' : 'text-body hover:text-accent'}
                 >
-                  {l.label}
-                </NavLink>
+                  {s.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -36,7 +41,7 @@ export default function TopBar() {
           href={profile.resume}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-chip-ink"
+          className="rounded-btn bg-accent px-4 py-2 text-sm font-bold text-white shadow-btn hover:bg-accentDark"
         >
           Resume
         </a>

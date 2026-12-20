@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 const LABELS = { idle: 'Copy link', copied: 'Link copied', failed: 'Copy failed' }
 
-export default function CopyLinkButton() {
+// Copies the address of a section (path) or, without a path, the current address.
+export default function CopyLinkButton({ path }) {
   const [state, setState] = useState('idle')
   const [href, setHref] = useState('')
   const timer = useRef()
@@ -10,7 +11,7 @@ export default function CopyLinkButton() {
   useEffect(() => () => clearTimeout(timer.current), [])
 
   async function copy() {
-    const url = window.location.href
+    const url = path ? `${window.location.origin}${path}` : window.location.href
     setHref(url)
     try {
       if (!navigator.clipboard) throw new Error('Clipboard unavailable')
@@ -28,7 +29,7 @@ export default function CopyLinkButton() {
       <button
         type="button"
         onClick={copy}
-        className="rounded-lg border border-line bg-panel px-3 py-2 text-sm font-semibold text-ink hover:border-accent hover:text-accent"
+        className="rounded-btn border border-line bg-white px-3 py-2 text-sm font-semibold text-body hover:border-accent hover:text-accent"
       >
         {LABELS[state]}
       </button>
@@ -38,7 +39,7 @@ export default function CopyLinkButton() {
           aria-label="Page address"
           value={href}
           onFocus={(e) => e.target.select()}
-          className="w-72 max-w-full rounded-md border border-line bg-panel px-2 py-1 text-xs text-body"
+          className="w-72 max-w-full rounded-md border border-line bg-white px-2 py-1 text-xs text-body"
         />
       )}
     </div>
