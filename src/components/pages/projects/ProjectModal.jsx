@@ -32,7 +32,7 @@ export default function ProjectModal({ project, onClose }) {
         >
           ✕
         </button>
-        <div className="mb-6 h-1 w-12 rounded-full" style={{ backgroundColor: project.color }} />
+        <div className="mb-6 h-1 w-12 rounded-full bg-accent" />
         <h2 id={titleId} className="mb-2 pr-8 text-2xl font-bold text-ink">{project.title}</h2>
         <p className="mb-6 text-body">{project.description}</p>
         <div className="space-y-5">

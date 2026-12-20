@@ -1,16 +1,23 @@
-# React + Vite
+# rishikeshgundla.vercel.app
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio site of Rishikesh Gundla. React, Vite and Tailwind, with every page prerendered to its own HTML file.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local development server |
+| `npm test` | Runs the Vitest suite, including the copy rules check on all content |
+| `npm run build` | Client build, server build, then `scripts/prerender.mjs` writes one HTML file per address into `dist` |
+| `npm run check:prerender` | Confirms every address has its file and its own title |
+| `npx serve dist -l 5180` | Serves the built site locally |
 
-## React Compiler
+## Where things live
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Content: `src/data/` (profile, experience, skills, projects, certifications, education)
+- Addresses, page titles, descriptions and intros: `src/site/routes.js`
+- Pages: `src/components/pages/`, shared frame: `src/components/layout/`
+- Redirects (`/resume`, `/education`): `vercel.json`
+- Link preview image: `public/og.png`, made from `scripts/og.html`
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Vercel builds with `npm run build` and serves `dist`.
