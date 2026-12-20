@@ -3,12 +3,36 @@ import { panel } from '../../ui'
 
 export default function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null)
+  const dialogRef = useRef(null)
   const titleId = `project-title-${project.slug}`
 
+  // Focus moves into the dialog on open, Tab stays inside it, and focus
+  // returns to whatever opened it (the card button) on close.
   useEffect(() => {
+    const opener = document.activeElement
     closeRef.current?.focus()
+    return () => {
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus()
+    }
+  }, [])
+
+  useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return
+      const items = dialogRef.current.querySelectorAll('a[href], button:not([disabled])')
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -18,6 +42,7 @@ export default function ProjectModal({ project, onClose }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8">
       <div data-testid="modal-backdrop" onClick={onClose} className="absolute inset-0 bg-ink/50" />
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

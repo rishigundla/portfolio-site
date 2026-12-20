@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { allPaths, getRoute, headFor } from './routes'
+import { allPaths, getRoute, headFor, redirectTarget } from './routes'
 import { projects } from '../data/projects'
 import { findCopyViolations } from './copyRules'
 
@@ -49,5 +49,16 @@ describe('headFor', () => {
   test('marks the not found page noindex', () => {
     expect(headFor(null)).toContain('noindex')
     expect(headFor(null)).toContain('<title>Page not found | Rishikesh Gundla</title>')
+  })
+})
+
+describe('redirectTarget', () => {
+  test('sends a capitalised address to its canonical path, keeping search and hash', () => {
+    expect(redirectTarget('/Projects/Databricks', '?a=1', '#x')).toBe('/projects/databricks?a=1#x')
+  })
+  test('leaves canonical and unknown addresses alone', () => {
+    expect(redirectTarget('/skills', '', '')).toBeNull()
+    expect(redirectTarget('/', '', '')).toBeNull()
+    expect(redirectTarget('/nope', '', '')).toBeNull()
   })
 })

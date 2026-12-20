@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import PageHeader from '../layout/PageHeader'
 import ProjectCard from './projects/ProjectCard'
 import ProjectModal from './projects/ProjectModal'
@@ -10,11 +10,18 @@ const TABS = [{ key: null, label: 'All', to: '/projects' }, ...CATEGORIES.map((c
 
 export default function ProjectsPage({ route }) {
   const navigate = useNavigate()
-  const category = route.category ?? null
+  const from = useLocation().state?.from
+  // A popup opened from the All tab keeps the All grid behind it and closes
+  // back to All. A popup opened directly closes to its own category.
+  const category = route.project && from === '/projects' ? null : (route.category ?? null)
   const label = CATEGORIES.find((c) => c.key === category)?.label
   const listRoute = getRoute(category ? `/projects/${category}` : '/projects')
   const shown = category ? projects.filter((p) => p.category === category) : projects
-  const close = useCallback(() => navigate(`/projects/${category}`, { preventScrollReset: true }), [navigate, category])
+  const listPath = category ? `/projects/${category}` : '/projects'
+  const close = useCallback(
+    () => navigate(from ?? `/projects/${route.category}`, { preventScrollReset: true }),
+    [navigate, from, route.category],
+  )
 
   return (
     <>
@@ -47,7 +54,9 @@ export default function ProjectsPage({ route }) {
           <ProjectCard
             key={p.slug}
             project={p}
-            onOpen={() => navigate(`/projects/${p.category}/${p.slug}`, { preventScrollReset: true })}
+            onOpen={() =>
+              navigate(`/projects/${p.category}/${p.slug}`, { preventScrollReset: true, state: { from: listPath } })
+            }
           />
         ))}
       </div>

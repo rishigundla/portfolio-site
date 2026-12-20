@@ -1,11 +1,15 @@
-import { afterEach, describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useLocation } from 'react-router'
 import App from '../../App'
+import ProjectCard from './projects/ProjectCard'
 import { projects } from '../../data/projects'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
 
 function Probe() {
   return <output data-testid="path">{useLocation().pathname}</output>
@@ -88,5 +92,48 @@ describe('ProjectCard thumbnail', () => {
     fireEvent.error(within(card).getByRole('img'))
     expect(within(card).queryByRole('img')).toBeNull()
     expect(within(card).getByTestId('thumb-fallback')).toBeInTheDocument()
+  })
+})
+
+describe('ProjectsPage from the All tab', () => {
+  test('keeps the All grid behind the popup and returns to All on close', async () => {
+    renderAt('/projects')
+    await userEvent.click(screen.getByRole('button', { name: `View details of ${project.title}` }))
+    expect(path()).toBe(popupPath)
+    expect(screen.getByRole('tab', { name: /All/ })).toHaveAttribute('aria-selected', 'true')
+    await userEvent.keyboard('{Escape}')
+    expect(path()).toBe('/projects')
+    expect(cards()).toHaveLength(projects.length)
+  })
+})
+
+describe('ProjectModal focus', () => {
+  test('returns focus to the card that opened it', async () => {
+    renderAt('/projects/databricks')
+    const opener = screen.getByRole('button', { name: `View details of ${project.title}` })
+    await userEvent.click(opener)
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+    await userEvent.keyboard('{Escape}')
+    expect(screen.getByRole('button', { name: `View details of ${project.title}` })).toHaveFocus()
+  })
+  test('keeps Tab inside the dialog', async () => {
+    renderAt(popupPath)
+    const dialog = screen.getByRole('dialog')
+    const close = within(dialog).getByRole('button', { name: 'Close' })
+    const last = within(dialog).getByRole('link', { name: /View Project/ })
+    last.focus()
+    await userEvent.tab()
+    expect(close).toHaveFocus()
+    await userEvent.tab({ shift: true })
+    expect(last).toHaveFocus()
+  })
+})
+
+describe('ProjectCard image that failed before hydration', () => {
+  test('shows the fallback when the image is already broken on mount', () => {
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true)
+    vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(0)
+    render(<ProjectCard project={project} onOpen={() => {}} />)
+    expect(screen.getByTestId('thumb-fallback')).toBeInTheDocument()
   })
 })

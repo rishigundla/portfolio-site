@@ -1,8 +1,13 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { panel } from '../../ui'
 
 export default function ProjectCard({ project, onOpen }) {
   const [imgError, setImgError] = useState(false)
+  // An image that failed before hydration fired its error event before React
+  // was listening, so check its state when the element is attached.
+  const imgRef = useCallback((img) => {
+    if (img && img.complete && img.naturalWidth === 0) setImgError(true)
+  }, [])
   return (
     <article
       onClick={onOpen}
@@ -24,6 +29,7 @@ export default function ProjectCard({ project, onOpen }) {
             </div>
           ) : (
             <img
+              ref={imgRef}
               src={project.thumbnail}
               alt={project.title}
               loading="lazy"

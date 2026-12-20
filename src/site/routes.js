@@ -147,3 +147,11 @@ export function headFor(route) {
     '<meta name="twitter:card" content="summary_large_image">',
   ].join('\n')
 }
+
+// Static hosts match files case sensitively, so a capitalised shared link
+// would load the not found page. The client sends it to the canonical path.
+export function redirectTarget(pathname, search, hash) {
+  const route = getRoute(pathname)
+  if (!route || route.path === pathname) return null
+  return `${route.path}${search}${hash}`
+}
